@@ -1,0 +1,506 @@
+{
+  "assets/characters/gangzi/ending-poses.png": {
+    "category": "fan_art",
+    "sha256": "ca6842afc71f5bbb9c5339bab4823c824f567e97c58955fcc7ff5376ec050c17"
+  },
+  "assets/characters/gangzi/portrait-poses.png": {
+    "category": "fan_art",
+    "sha256": "c4e37d2dc6f9a88cbe4f8c4de66ee3895ff5a12dbaaf1003926d2ab82f172254"
+  },
+  "assets/characters/gangzi/transformed-flight.png": {
+    "category": "fan_art",
+    "sha256": "be4d7df0da63c5bad94189ddce2c019886d3626e5a5faa9c067703fb1026f6e7"
+  },
+  "assets/characters/haedoong/haedoong_poses.png": {
+    "category": "fan_art",
+    "sha256": "fe3f2079cb0dab510b3c10c2dc22144accf5f2f96805c98b69643864d0d139f6"
+  },
+  "assets/characters/haedoong/haedoong_poses_8x.png": {
+    "category": "fan_art",
+    "sha256": "8231248f15d9cfa6b9d7c342e99bd965a6679075951de261d59e49b97f0231fe"
+  },
+  "assets/characters/haedoong/haedoong_source.png": {
+    "category": "fan_art",
+    "sha256": "c7530bad315e561e9508daf14296d2f3fad57d277f2c115c177343c0065fd2ab"
+  },
+  "assets/characters/hina/hanbok_key_poses.png": {
+    "category": "fan_art",
+    "sha256": "34c1e7a8eb1bb18e41613193f06bc7ea1a9902072c974ff6e3a8541e7f011bf7"
+  },
+  "assets/characters/hina/hanbok_source.png": {
+    "category": "fan_art",
+    "sha256": "ea4d0e4d4ee262a2cd93fd3c4bb50bbc6503b2f4355ce92bebdfc36a2a769954"
+  },
+  "assets/characters/hina/normal_key_poses.png": {
+    "category": "fan_art",
+    "sha256": "4911f07fad7fd90e355f453a1d2c912465071b6e3530e3b6261783fdd44779d5"
+  },
+  "assets/characters/hina/normal_source.png": {
+    "category": "fan_art",
+    "sha256": "6b90511d404614cab1c38849c91465a52576c06893641f35df61654cf037d715"
+  },
+  "assets/characters/hina/portrait-poses.png": {
+    "category": "fan_art",
+    "sha256": "33b475099fb38ee3ab7e6c1050d58906e107e14c90bfb723abf26ad44f2f9bc5"
+  },
+  "assets/characters/huya/idle/normal_0.png": {
+    "category": "fan_pixel_art",
+    "sha256": "8154aebbcc71e20542fb02f15255dd751e1143cda97d5b29f20ed5a1391f8bba"
+  },
+  "assets/characters/huya/idle/normal_1.png": {
+    "category": "fan_pixel_art",
+    "sha256": "97ab79e5f7ac73e465d95077b7f1526953e51411418f7d061b82d9406c32e520"
+  },
+  "assets/characters/huya/idle/normal_2.png": {
+    "category": "fan_pixel_art",
+    "sha256": "9308df5bdd8c1da3f0a2455531f4f7292d76a714320d0cb00e4545054799118e"
+  },
+  "assets/characters/huya/idle/normal_3.png": {
+    "category": "fan_pixel_art",
+    "sha256": "5cd0c2a69d969ca07660e0b1ca7c99d909edf0e3f328770f503dcba0501d3370"
+  },
+  "assets/characters/huya/idle/normal_4.png": {
+    "category": "fan_pixel_art",
+    "sha256": "e382d424ef798d4b4cf5c40a0c2f43cfbfa87b573170313607be52ad1bf71188"
+  },
+  "assets/characters/huya/idle/special_0_0.png": {
+    "category": "fan_pixel_art",
+    "sha256": "ab4c6847bf97fb3f84caedffe24da5be54f51ee71e94bd6705ab3179f9a0176a"
+  },
+  "assets/characters/huya/idle/special_0_1.png": {
+    "category": "fan_pixel_art",
+    "sha256": "e75b4e09df972bf965ba33f5699ba4bb26418ec3ed06f61aebe7bf948c2f7bbe"
+  },
+  "assets/characters/huya/idle/special_0_2.png": {
+    "category": "fan_pixel_art",
+    "sha256": "73b9422a8431d94ab9607b251c4148ca3ceae20bc389c7bd03e9079187ae2ed3"
+  },
+  "assets/characters/huya/idle/special_0_3.png": {
+    "category": "fan_pixel_art",
+    "sha256": "67f67796ef8a1e4cd3f8d648e3756dcbebf824724f60fd857c942c24f9734616"
+  },
+  "assets/characters/huya/idle/special_1_0.png": {
+    "category": "fan_pixel_art",
+    "sha256": "7aa7f36640bdb292e6216c7eb2fbfe5650e38edb56f78171721f0e309f26ec75"
+  },
+  "assets/characters/huya/idle/special_1_1.png": {
+    "category": "fan_pixel_art",
+    "sha256": "28a4dc46c91ba8a46a5d368d9331b2ba46ee846246a845e2cecf6e013f3c8918"
+  },
+  "assets/characters/huya/idle/special_1_2.png": {
+    "category": "fan_pixel_art",
+    "sha256": "a31e051256354c8e2d0f8d7167218e2a019ed8c6b5284488f79499a8bbfcd840"
+  },
+  "assets/characters/huya/idle/special_1_3.png": {
+    "category": "fan_pixel_art",
+    "sha256": "82e7bf93160919a7a260f85cbe198547ec655913ec0f77fd5b4da063562d9466"
+  },
+  "assets/characters/huya/idle/special_2_0.png": {
+    "category": "fan_pixel_art",
+    "sha256": "dbfd346084a9d1385b373380b08024677ccc17b5891205936008e5e87f6fa130"
+  },
+  "assets/characters/huya/idle/special_2_1.png": {
+    "category": "fan_pixel_art",
+    "sha256": "21b6f33b34e5cb379bf1b3550f2373d041375198b5c728d7898322dac9b169a2"
+  },
+  "assets/characters/huya/idle/special_2_2.png": {
+    "category": "fan_pixel_art",
+    "sha256": "1d2d20ecedfb4bb1b8c8e1536213b3dbefdf9aaa5194db195b758bc2c763c08e"
+  },
+  "assets/characters/huya/idle/special_2_3.png": {
+    "category": "fan_pixel_art",
+    "sha256": "6d9a32d0bb4b3de085a651a1448ab01da11487a33d25aeb26527a3b5588def0a"
+  },
+  "assets/characters/huya/idle/special_3_0.png": {
+    "category": "fan_pixel_art",
+    "sha256": "71d518aa28b25845c3ad6b3ee5b5f9f4a4e17d395e57c409130204de81af12bc"
+  },
+  "assets/characters/huya/idle/special_3_1.png": {
+    "category": "fan_pixel_art",
+    "sha256": "e65ebc6f7afb4b93d5d2a4592410a307d0aaf6c98da6e025bbf2b6791bf08574"
+  },
+  "assets/characters/huya/idle/special_3_2.png": {
+    "category": "fan_pixel_art",
+    "sha256": "7c866e1ded77cdb5f9c09b33ad44995004787bd7b9b8de8f48f52ead4f2c67af"
+  },
+  "assets/characters/huya/idle/special_3_3.png": {
+    "category": "fan_pixel_art",
+    "sha256": "f4e678c6c995bbf63e1076e6b8eb5b7cf13f200e6e2abc62cfefecc9b1b36417"
+  },
+  "assets/characters/huya/idle/special_4_0.png": {
+    "category": "fan_pixel_art",
+    "sha256": "9187dcce98e5459572c772f121ba05614a990d13ebad20a6f661ac6c452daf97"
+  },
+  "assets/characters/huya/idle/special_4_1.png": {
+    "category": "fan_pixel_art",
+    "sha256": "a2f3d4f09442d1d73a5dbe540e9df5da362e41429f3b0778ed11517c5ae3d3d0"
+  },
+  "assets/characters/huya/idle/special_4_2.png": {
+    "category": "fan_pixel_art",
+    "sha256": "88f5a885b01a77d31e7ecdf0a45198225aa18a2473209892a639a51097e3ad8c"
+  },
+  "assets/characters/huya/idle/special_4_3.png": {
+    "category": "fan_pixel_art",
+    "sha256": "78c99bcbc11e69393ac138aea1148698650b35c1798a05ef309e544993b107f4"
+  },
+  "assets/characters/huya/portrait-poses.png": {
+    "category": "fan_art",
+    "sha256": "86da06fa54ef4ccd58dc722ad99e4fa23a5ed549d8094a600babcc398057ecce"
+  },
+  "assets/characters/robots/mecha_gangzi.png": {
+    "category": "fan_art",
+    "sha256": "fece36391271b02c561491f77440db8f7ca42952640dd7e2da60573dbff54b9f"
+  },
+  "assets/characters/robots/metal_gangzi.png": {
+    "category": "fan_art",
+    "sha256": "0890fec9048dd30e18a6ebfd58ebb8bf29d66b521994e8b414f34feb3bb2bab3"
+  },
+  "assets/characters/yuni/portrait-poses.png": {
+    "category": "fan_art",
+    "sha256": "52dc4c365cef30ae36ed0bd3cc66f8dedfd8163ec0d671e09185f9024108ca59"
+  },
+  "assets/characters/yuni/tail/tail_00.png": {
+    "category": "fan_pixel_art",
+    "sha256": "672c4c996073b0ca9a27b20a1fe996a80b812fcc7d5090e9e772c86f04f65092"
+  },
+  "assets/characters/yuni/tail/tail_01.png": {
+    "category": "fan_pixel_art",
+    "sha256": "0ff4225516881ab1e7876fc33c483a292ffa1f018367ab82ce8d8dc4ae1df7d2"
+  },
+  "assets/characters/yuni/tail/tail_02.png": {
+    "category": "fan_pixel_art",
+    "sha256": "954d5c33001a302a8d7e6151b46ca8259c93d71d272c3d2ad35cad625e4026a6"
+  },
+  "assets/characters/yuni/tail/tail_03.png": {
+    "category": "fan_pixel_art",
+    "sha256": "b4c9c1eb0a5a503c8d1162c1d99d1863889e33ea5bf600393aae6bf9f6e47ccc"
+  },
+  "assets/characters/yuni/tail/tail_04.png": {
+    "category": "fan_pixel_art",
+    "sha256": "e391f3bb33980c951ea0a62895c7d1fd9063b4107a320652a07c24a3bc42ce22"
+  },
+  "assets/characters/yuni/tail/tail_05.png": {
+    "category": "fan_pixel_art",
+    "sha256": "294f21c62cf8844f1bf0e65a061c4cc81b647ba1e801015bf88d0d8c35688080"
+  },
+  "assets/characters/yuni/tail/tail_06.png": {
+    "category": "fan_pixel_art",
+    "sha256": "9b76c9d5a4817deea2c47348ab62e93e66691af4d63b6fa8e9f43cef1217a042"
+  },
+  "assets/characters/yuni/tail/tail_07.png": {
+    "category": "fan_pixel_art",
+    "sha256": "78358950787e0fe60e76b7c99d0cb71bbdd61ecc21d340622f86f7388498876f"
+  },
+  "assets/characters/yuni/tail/tail_08.png": {
+    "category": "fan_pixel_art",
+    "sha256": "417056be377bf04267c779bc27bfd17aa3474b6d390b8a09e48e369ea8522467"
+  },
+  "assets/characters/yuni/tail/tail_09.png": {
+    "category": "fan_pixel_art",
+    "sha256": "6bfd4cbaaa7c32d1eb534d0730908b1a89e6f64622a97b56dbe10f39bf495273"
+  },
+  "assets/characters/yuni/tail/tail_10.png": {
+    "category": "fan_pixel_art",
+    "sha256": "bd27656e2d66b187afd134c8152f615198c3dba5098d399965141acaf2e6119a"
+  },
+  "assets/characters/yuni/tail/tail_11.png": {
+    "category": "fan_pixel_art",
+    "sha256": "30d62f1eadf7706b4b32228f9f0cf262b7bc6e709c8f2c6793e46c51d4b393a6"
+  },
+  "assets/characters/yuni/tail/tail_12.png": {
+    "category": "fan_pixel_art",
+    "sha256": "3bd3cf9abb59403e86433b9d795c7b6fe9b4857daa516bb2c5c6f82d754475c1"
+  },
+  "assets/characters/yuni/tail/tail_13.png": {
+    "category": "fan_pixel_art",
+    "sha256": "b01f5d899dc6f0ecd8ecefb96b86155f9ab55ce11e0c7f8f23c9af5ee95b5feb"
+  },
+  "assets/characters/yuni/tail/tail_14.png": {
+    "category": "fan_pixel_art",
+    "sha256": "f4e80cb63d26622052ffe2e05dff94ecde41a387509a6fe5a79b8fbfcce69023"
+  },
+  "assets/characters/yuni/tail/tail_15.png": {
+    "category": "fan_pixel_art",
+    "sha256": "a5f72fee5765ceb01d03df90a44e178af4894573a0eeddc98fd19687d74c294f"
+  },
+  "assets/sprites/CD/CDGangZi1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "dc66e6086551f1c247c8fd90293952baa11fec5b37982ea12020a6425a44b438"
+  },
+  "assets/sprites/CD/CDRoutes1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "cac564aede2befeba770849debfaedea87d08724360f9f24343492bcee337a05"
+  },
+  "assets/sprites/CD/Hina1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "e58e16b9d81188e900946b34310bfdfbc950dca7f14b90ad1b822ae24618ff55"
+  },
+  "assets/sprites/CD/Hina2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "98812619403c32454afbd51408139b65d5e3def5b2f87232e2cb0ec66e59636a"
+  },
+  "assets/sprites/CD/HinaMini1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "fdb39f530ee3cf7e55b81b920e5ab269b5521b957d095329a6d73ea1f796f358"
+  },
+  "assets/sprites/CD/HinaMini2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "2324226f1b7f3e429b6f65a3a1b23e31cf1f7e5d7ec489441f1656fab2abcce5"
+  },
+  "assets/sprites/S1/GangZi0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "dac92a6cc4fee5e23914b446895045b909c0bf8ccacbe5f57b2b3ade902845bd"
+  },
+  "assets/sprites/S1/GangZi1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "712c690c21ce1d552c570e4394d7f5efee8a01837d3cd2dbc55915f7c10645db"
+  },
+  "assets/sprites/S1/GangZi2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "311e35ce8b02e5001918329c58227db0612e95a09cf3f304c4ba10814c44e9b9"
+  },
+  "assets/sprites/S1/GangZiExtra0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "b578b6a710d60eacbdd8cf0829f25409c68ab46a8f050f6905475a40ad6d35a2"
+  },
+  "assets/sprites/S1/GangZiSuper0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "25568d6e82b53f3cb69afc44726fd5a582dbbdfc58edaac42b8c09826a2af28f"
+  },
+  "assets/sprites/S1/GangZiSuper1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "a16a09172140ceefeab386a3facf5bb055fb4e5d69a13785d5411545da65ca05"
+  },
+  "assets/sprites/S1/GangZiSuper2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "27d23af7cf62155e1f1c677db85651ddd088d9f21c3aa690828e79ccf1b32dfc"
+  },
+  "assets/sprites/S1/HinaHanbok1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "7bb31527f6112b0803347a63f284cf31ddd6684388e6484e2617ca61404a9c03"
+  },
+  "assets/sprites/S1/HinaHanbok2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "7f7307f8f73c5c42a9f75585750d0fc1799a5ed87891e4a43218c28ce64a7f9e"
+  },
+  "assets/sprites/S1/HinaNormal1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ac021cdce93c5f5ffe3cfe558faa8c4cc84245869e22260499b8fa444071cb38"
+  },
+  "assets/sprites/S1/HinaNormal2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "730fbf09a0bbf5b56180ead4637fb23cbde98b4b8f196e58c5a100efc739c296"
+  },
+  "assets/sprites/S1/Huya0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "4ee0ad3033b4d2216153eccf6692eaca1d2a2e5dfbd0076181c449a1c7d2bc11"
+  },
+  "assets/sprites/S1/Huya1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ad2f75d1ac95f489f8c541bfb072854bf1b9fd39c4d4feaadc97c76242a41499"
+  },
+  "assets/sprites/S1/Huya2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ea005fb96706c05210f15efa253dd399e5dab63686d9259d824ba04fd0fd571b"
+  },
+  "assets/sprites/S1/HuyaExtra0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "c0c6f498e1d5a0b65f0c9ebc6e3dae950dae678f4bd566ce5595dfdf7e504fa9"
+  },
+  "assets/sprites/S1/HuyaSpecial.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "00f2e67f887e2b1a256da4b85d4917192f2173c9aa97de3836b221f3a2946174"
+  },
+  "assets/sprites/S1/Yuni0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "cd9372fea983f27728325b782d93d2799104f5eb43184bde1fffa618585a3d61"
+  },
+  "assets/sprites/S1/Yuni1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "3927d91cea7e3f6a37bdbc298ca5e5f44fbc79753b320390a326ef08d7175d22"
+  },
+  "assets/sprites/S1/Yuni2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "d20712cbfb49eb6eb7b8b119bc62198ee3f8465e6424dfd695f794f9487960e1"
+  },
+  "assets/sprites/S1/YuniExtra0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "d1a82d4d289eeb214b8e8ec51b639a588320172781444de01506c9eb0b1fe9be"
+  },
+  "assets/sprites/S1/YuniExtraSS.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "115b8dffc8b3815923e9d631821c5423db96b7b33774a11e552af646e80473dd"
+  },
+  "assets/sprites/S1/YuniSpecial.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "fb7f468136e4842239397ec65884bf429506975c45de67f3156607fc0137abc0"
+  },
+  "assets/sprites/S1/YuniWing0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ecbd3107a53b5237cdfaa00c04fd2e55d16768fc2077978f1c3d2cb7a669f582"
+  },
+  "assets/sprites/S2/HinaHanbok1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "8556725cd22f70fd8eb16a51785e3b04271782f39d1ce399748c999c9d424d09"
+  },
+  "assets/sprites/S2/HinaHanbok2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "8f8e7827bd3a361b5cd5e313b0a6b53e89dd06e5bfa64f807a841dfc18fbff6f"
+  },
+  "assets/sprites/S2/HinaNormal1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "769564be1782b5f6db329d76961c0abe38093029beb5375eedab3213253a4048"
+  },
+  "assets/sprites/S2/HinaNormal2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "0e08fcd5d3979b1012ea598210682ee53e17787ce60f5574f96bf47c034b1539"
+  },
+  "assets/sprites/S2/S2GangZi0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "d60d9e27d7b801a35a5cb6756be082679097f4c0ceac2b535bad16c43860f812"
+  },
+  "assets/sprites/S2/S2GangZi1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "f30d526e7cfaff9423f2289f6ebca8aa4c7758e6c0e22bbf019ca02ad52be4ea"
+  },
+  "assets/sprites/S2/S2GangZi2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "d6569831f7a71a1b7eeb718d512490d693e253422d3cacf3d739cb2cf853dd87"
+  },
+  "assets/sprites/S2/S2GangZiExtra0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "1b6fb3d11c5fb7609e48e5ae41b09eca48793085f8072b32a4aa74d79811bd6e"
+  },
+  "assets/sprites/S2/S2GangZiSuper0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "60bd404b1eb49642a9087dbef3996c996903d367acd57a18fbfa159ed965c6b3"
+  },
+  "assets/sprites/S2/S2GangZiSuper1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "958aa63de9db98488eb86a24ecdc2e96ad3ca53fb32d665e00071d74507a91fb"
+  },
+  "assets/sprites/S2/S2GangZiSuper2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "98f595817831b32925e13330bf90dc06773e23e3a841b9831376fed84cf25713"
+  },
+  "assets/sprites/S2/S2Huya0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "43a845934b9f906991272b25d91dd52f0292338913f2d3ae15220f5328227852"
+  },
+  "assets/sprites/S2/S2Huya1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ad2f75d1ac95f489f8c541bfb072854bf1b9fd39c4d4feaadc97c76242a41499"
+  },
+  "assets/sprites/S2/S2Huya2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "7b4f1435001ed863ef2217a620440c8b6f28654de08c87e06edcf99e7f46e991"
+  },
+  "assets/sprites/S2/S2HuyaExtra0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "eb59972a1444157c5ba39218b68cdb09c5f98e1fd0c84917669a741470d8afe4"
+  },
+  "assets/sprites/S2/S2HuyaSpecial.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "4fd1616e6cb8c62a51e7bab7752e5f7069e9d7a559bec67325a8ec9380d163cb"
+  },
+  "assets/sprites/S2/S2Yuni0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "cd9372fea983f27728325b782d93d2799104f5eb43184bde1fffa618585a3d61"
+  },
+  "assets/sprites/S2/S2Yuni1.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "3927d91cea7e3f6a37bdbc298ca5e5f44fbc79753b320390a326ef08d7175d22"
+  },
+  "assets/sprites/S2/S2Yuni2.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "d20712cbfb49eb6eb7b8b119bc62198ee3f8465e6424dfd695f794f9487960e1"
+  },
+  "assets/sprites/S2/S2YuniExtra0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "86eb3933a6a46c2962fada9d2d3bc563cd312a7c2a8d957bc25cf36790536918"
+  },
+  "assets/sprites/S2/S2YuniHang.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "e3c38ee53aeb00a6c98b4df8d095c0d82c552288b7f2807487c564599d034f32"
+  },
+  "assets/sprites/S2/S2YuniSpecial.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "adf9ea1b8880224b77d1960628c1d7bc78376f5b3aa7c1c843ec4173121403b4"
+  },
+  "assets/sprites/S2/S2YuniWing0.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ecbd3107a53b5237cdfaa00c04fd2e55d16768fc2077978f1c3d2cb7a669f582"
+  },
+  "assets/sprites/S3K/GangZiCutscene.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "a78e8ffdc6515db05755ee4a802698caad5c675a04b0f9a30cd365bf4e40195d"
+  },
+  "assets/sprites/S3K/GangZiProbe.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "58b62cfe58705c096a21c946e3817becd2f5bce3523bb8c1cc3dbc220f96d4b5"
+  },
+  "assets/sprites/S3K/GangZiSphere.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "00e8b671bc744d26ea50c8acb1ca6fdb2b35b0680f2bad0fff75fba4d180496e"
+  },
+  "assets/sprites/S3K/GangZiSuper.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "dc84d5188eeb280c2e3407f74375257d1eb2da8547c16401a823f201b49e6edb"
+  },
+  "assets/sprites/S3K/HinaContinue.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "65064e8610c3e12b9d6c9314bfebe895dd7f426536e3dc7e9082fc4ddaa771aa"
+  },
+  "assets/sprites/S3K/HinaEnding.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "199a1cce836c6c97a2d9afdbb89f19adb14a7f526468c04a1d9fdce4322f910f"
+  },
+  "assets/sprites/S3K/HinaPlayer.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "914387a003d231e7f1ac2c80feb8b68438c6395fddf66b42e1b85664c6067f76"
+  },
+  "assets/sprites/S3K/HinaRappel.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ea4a9543810299d4769aab475a02dea70b0719e84f6a6b513d062e180e49a74c"
+  },
+  "assets/sprites/S3K/HinaSpheres.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "d3a01733d0898e838906a0c0d20ff4766634f60c9561babd1b7e5bd9cabd4ba1"
+  },
+  "assets/sprites/S3K/HuyaCutscene.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "d1f3efc46c1fdf584f8d43cf3cc72bfdb1e374e6f7f664759296b8d02e7d3a4e"
+  },
+  "assets/sprites/S3K/HuyaNPC.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "e69844f97c92168a889b2bf323b1b86e02622f28b467cba8baa0e27a206d77cd"
+  },
+  "assets/sprites/S3K/HuyaNormal.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "9209fda7adac579e17b85fffedff0012f51540ee062e97be4456ee55cec5183a"
+  },
+  "assets/sprites/S3K/HuyaSpecial.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "c230451d428b197f12dae5d7c96c486aaffbe9a0606bc79ff3d7704b90f620cf"
+  },
+  "assets/sprites/S3K/HuyaSphere.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "7757735d899769e93ec3c4efc2ef802e062a2ef53e530316182f8a04317ff40a"
+  },
+  "assets/sprites/S3K/YuniCutscene.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "26a5434f079482c903d5c85763b6ccfa444bdde9f52cf16accf816e39772cc93"
+  },
+  "assets/sprites/S3K/YuniNormal.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "68ca89781571742f3cd4a8a353b1df85d56a871c3694402b9d7910ddb8246764"
+  },
+  "assets/sprites/S3K/YuniSpecial.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "98c9e102e1197e6c72ec07a0818840605a96ad943596753667835724b3aa1b4d"
+  },
+  "assets/sprites/S3K/YuniSphere.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "452e125fb5699d2daf28e11a95fc537bc029e3cdec54c1332e7316d071cfc981"
+  }
+}
