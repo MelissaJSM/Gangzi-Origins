@@ -1,16 +1,16 @@
 {
-  "tag": "v385",
+  "tag": "v1.0.0",
   "platform": "Windows Steam",
   "game_build_id": "12197262",
   "game_version": "2.0.2.2667",
   "language": "ko",
   "release_asset": {
-    "name": "Gangzi-Origins-v385-Windows.zip",
-    "size": 397926589,
-    "sha256": "fc6ce5af427a4f4bfacc671967bfaeb73c975b956336d3707aca0676c0f183db"
+    "name": "Gangzi-Origins-v1.0.0-Windows.zip",
+    "size": 397926584,
+    "sha256": "91216bcc3e3816b3bc5b35c2125e0fefd2e5c7b8019562f72dfce12548e5eb41"
   },
-  "patch_sha256": "b1aa8210806ef1cb60c66ba6b05fa74d100b084e8fd33ab5b212d0bc1a46c5a7",
-  "source_art_files": 126,
+  "patch_sha256": "c4d27ee52608ab5c68c897481a8fc55dbb07fe637ed00027f4a30e7a3d510fa6",
+  "source_art_files": 129,
   "source_sprite_sheets": 70,
   "hanbok_verification": {
     "source_revision": "90756b71106c7200e96c2e007b88254fa20f2fae",

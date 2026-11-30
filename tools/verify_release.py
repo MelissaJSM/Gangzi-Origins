@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from apply_patch import ARCHIVES, materialize
-from patch_format import digest
+from patch_format import RELEASE_VERSION, digest
 
 
 def checked(condition, message):
@@ -19,6 +19,7 @@ def checked(condition, message):
 def validate(patch, game, extractor, edits):
     with ZipFile(patch) as archive:
         manifest = json.loads(archive.read("manifest.json"))
+        checked(manifest["version"] == RELEASE_VERSION, "릴리스 버전")
         checked(archive.testzip() is None, "ZIP CRC")
     with TemporaryDirectory(prefix="gangzi-validation-") as temp:
         work = Path(temp)
@@ -36,7 +37,10 @@ def validate(patch, game, extractor, edits):
             actual = {f.relative_to(restored) for f in restored.rglob("*") if f.is_file()}
             checked(expected == actual, f"{group} 경로 목록")
             for path in expected:
-                checked(digest(source / path) == digest(restored / path), f"{group} {path}")
+                reference = source / path
+                if path == Path("mod.ini"):
+                    reference = Path(__file__).resolve().parents[1] / "development/mods" / group / path
+                checked(digest(reference) == digest(restored / path), f"{group} {path}")
             counts[group] = len(actual)
         gg = result / "GameGear"
         reference = edits / "GameGear/GameGear_KO_Local"
@@ -67,7 +71,7 @@ def validate(patch, game, extractor, edits):
             checked(not (work / "bad").exists(), "부분 결과가 남았습니다.")
         else:
             raise ValueError("손상된 원본을 허용했습니다.")
-    return {"patch_sha256": digest(patch), "patch_bytes": patch.stat().st_size,
+    return {"version": RELEASE_VERSION, "patch_sha256": digest(patch), "patch_bytes": patch.stat().st_size,
             "restored_files": n, "origins_files": counts, "gamegear_patched_containers": 13,
             "gamegear_apply_restore_verified_containers": len(originals),
             "corrupt_source_rejected": True, "archives_sha256": manifest["archives"]}

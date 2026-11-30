@@ -6,17 +6,17 @@
 - **Python 3.11 이상**. 패치 적용에는 기본 라이브러리만 사용합니다. [Windows용 Python](https://www.python.org/downloads/windows/)
 - **RSDKv5UExtract v1.4**. 게시자가 제공하는 `RSDKv5Extract.7z`를 풀고 `RSDKv5Extract.exe`와 `RSDKv5.dll`을 같은 폴더에 둡니다. 본편을 선택할 때 필요합니다. [지정 버전 다운로드](https://github.com/Axanery/RSDKv5UExtract/releases/tag/v1.4)
 - **Hedge Mod Manager**에서 Sonic Origins를 선택하고 이 게임의 모드 로더를 설치합니다. 게임과 관리자는 패치 파일 생성·교체 중에 닫아 주세요. [모드 관리자](https://github.com/hedge-dev/HedgeModManager) · [HiteModLoader](https://github.com/hedge-dev/HiteModLoader)
-- **Gangzi-Origins-v385-Windows.zip**. 릴리스의 `SHA256SUMS.txt`와 아래 명령의 결과를 비교할 수 있습니다. [릴리스](https://github.com/MelissaJSM/Gangzi-Origins/releases)
+- **Gangzi-Origins-v1.0.0-Windows.zip**. 릴리스의 `SHA256SUMS.txt`와 아래 명령의 결과를 비교할 수 있습니다. [릴리스](https://github.com/MelissaJSM/Gangzi-Origins/releases/tag/v1.0.0)
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath ".\Gangzi-Origins-v385-Windows.zip"
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\Gangzi-Origins-v1.0.0-Windows.zip"
 ```
 
 ## 본편 네 작품
 
 1. 릴리스 ZIP을 빈 폴더에 풀고 **Apply.cmd**를 실행합니다.
 2. 첫 번째 창에서 Steam의 **SonicOrigins** 폴더를 고릅니다. Steam 라이브러리에서 게임 우클릭 → 관리 → 로컬 파일 보기로 찾을 수 있습니다. 이 폴더에는 `build`와 `image`가 있습니다.
-3. 두 번째 창에서 **RSDKv5Extract.exe**를, 세 번째 창에서 **결과를 받을 상위 폴더**를 고릅니다. 패처는 그 아래에 새 `Gangzi-Origins-v385` 폴더를 만듭니다. 원본 확인, 차이 적용, 결과 해시 확인을 순서대로 수행합니다. 복원 결과는 약 1.55GB이며 임시 작업 공간까지 합쳐 약 3GB의 빈 공간을 권장합니다.
+3. 두 번째 창에서 **RSDKv5Extract.exe**를, 세 번째 창에서 **결과를 받을 상위 폴더**를 고릅니다. 패처는 그 아래에 새 `Gangzi-Origins-v1.0.0` 폴더를 만듭니다. 원본 확인, 차이 적용, 결과 해시 확인을 순서대로 수행합니다. 복원 결과는 약 1.55GB이며 임시 작업 공간까지 합쳐 약 3GB의 빈 공간을 권장합니다.
 4. 결과의 `Origins` 아래에 작품별 폴더 네 개가 생깁니다. Hedge Mod Manager에서 Sonic Origins의 모드 폴더를 열고, 원하는 작품의 **mod.ini가 들어 있는 폴더 전체**를 복사합니다. 관리자의 목록을 새로 고치고 해당 작품을 체크한 뒤 저장하고 실행합니다.
 5. 게임의 한국어 타이틀 로고와 섬 메뉴에서 작품 표지를 확인할 수 있습니다. 네 작품을 함께 사용하려면 네 폴더를 모두 활성화합니다.
 
@@ -27,6 +27,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\Gangzi-Origins-v385-Windows.zip"
 | `S2` | 소닉 2 |
 | `S3K` | 소닉 3 & 너클즈 |
 
+모드 관리자에서 선택한 작품의 버전이 **1.0.0**으로 표시됩니다.
+
 **이전 버전에서 갱신할 때**는 관리자를 닫고 기존 작품 폴더를 모드 폴더 밖에 따로 보관한 뒤 새 폴더를 넣으세요. 이전 판의 파일이 섞이면 타이틀 섬 등에서 과거 그림이 나올 수 있습니다. 본편을 해제하려면 관리자의 해당 모드 체크를 끄고 저장합니다.
 
 ### 명령으로 한 작품만 만들기
@@ -34,7 +36,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\Gangzi-Origins-v385-Windows.zip"
 릴리스 ZIP을 푼 폴더에서 실행합니다. 예시의 세 경로는 자신의 위치에 맞게 바꾸세요. `--output`에는 새로 만들 폴더 이름까지 적습니다. 게임 설치 폴더와 이미 존재하는 출력 폴더는 패처가 보호합니다.
 
 ```powershell
-py -3 .\apply_patch.py --game "D:\SteamLibrary\steamapps\common\SonicOrigins" --extractor "D:\Tools\RSDKv5Extract\RSDKv5Extract.exe" --output "D:\Mods\Gangzi-v385-S2" --only S2
+py -3 .\apply_patch.py --game "D:\SteamLibrary\steamapps\common\SonicOrigins" --extractor "D:\Tools\RSDKv5Extract\RSDKv5Extract.exe" --output "D:\Mods\Gangzi-v1.0.0-S2" --only S2
 ```
 
 ## 게임기어
@@ -42,7 +44,7 @@ py -3 .\apply_patch.py --game "D:\SteamLibrary\steamapps\common\SonicOrigins" --
 전체 패치를 만들면 `GameGear` 폴더도 생깁니다. 게임기어만 원하면 다음 명령으로 만들 수 있습니다. 이 경우 RSDK 추출기는 필요하지 않습니다.
 
 ```powershell
-py -3 .\apply_patch.py --game "D:\SteamLibrary\steamapps\common\SonicOrigins" --output "D:\Mods\Gangzi-v385-GG" --only GameGear
+py -3 .\apply_patch.py --game "D:\SteamLibrary\steamapps\common\SonicOrigins" --output "D:\Mods\Gangzi-v1.0.0-GG" --only GameGear
 ```
 
 게임을 닫고 생성된 **GameGear/Apply.cmd**를 실행합니다. 이 도구는 해당 설치의 원본을 `EverysBackup`에 보관하고 수정된 카트리지를 적용합니다. 기본 Steam 경로가 다르면 생성된 `GameGear` 폴더에서 아래처럼 실행합니다. 원작으로 복구할 때는 같은 게임 경로로 **Restore.cmd**를 사용합니다. 백업은 복원이 끝날 때까지 보관하세요.
@@ -70,4 +72,4 @@ py -3 .\tools\prepare_s2_hina_costume_text.py --source "D:\Downloads\RSDKv4-Scri
 
 ## SHA-256 불일치가 나올 때
 
-오류에 나온 경로가 게임 설치 폴더인지 확인하세요. 이전 게임기어 패치가 이미 적용됐다면 그 버전의 복원 도구로 원본을 되돌린 뒤 패치를 만듭니다. 다른 모드가 원본을 바꿨다면 그 모드의 백업을 먼저 확인합니다. Steam에서 다른 빌드를 제공하는 경우에는 오류에 표시된 작품과 빌드 ID를 알려 주세요. [원본 아카이브 SHA-256](../verification-v385.json) · [버그 제보](https://github.com/MelissaJSM/Gangzi-Origins/issues)
+오류에 나온 경로가 게임 설치 폴더인지 확인하세요. 이전 게임기어 패치가 이미 적용됐다면 그 버전의 복원 도구로 원본을 되돌린 뒤 패치를 만듭니다. 다른 모드가 원본을 바꿨다면 그 모드의 백업을 먼저 확인합니다. Steam에서 다른 빌드를 제공하는 경우에는 오류에 표시된 작품과 빌드 ID를 알려 주세요. [원본 아카이브 SHA-256](../verification-v1.0.0.json) · [버그 제보](https://github.com/MelissaJSM/Gangzi-Origins/issues)

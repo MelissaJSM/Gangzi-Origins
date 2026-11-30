@@ -7,6 +7,19 @@
     "category": "fan_art",
     "sha256": "c4e37d2dc6f9a88cbe4f8c4de66ee3895ff5a12dbaaf1003926d2ab82f172254"
   },
+  "assets/characters/gangzi/run.png": {
+    "category": "gameplay_preview",
+    "sha256": "038e24109ea659d6cc6f90c44cb02439c91ede5fd0a82d3eda530fbc337e62d2",
+    "source_sheet": "assets/sprites/S2/S2GangZi0.gif",
+    "animation": "Running",
+    "frame": 0,
+    "rect": [
+      0,
+      183,
+      32,
+      40
+    ]
+  },
   "assets/characters/gangzi/transformed-flight.png": {
     "category": "fan_art",
     "sha256": "be4d7df0da63c5bad94189ddce2c019886d3626e5a5faa9c067703fb1026f6e7"
@@ -15,13 +28,22 @@
     "category": "fan_art",
     "sha256": "fe3f2079cb0dab510b3c10c2dc22144accf5f2f96805c98b69643864d0d139f6"
   },
-  "assets/characters/haedoong/haedoong_poses_8x.png": {
-    "category": "fan_art",
-    "sha256": "8231248f15d9cfa6b9d7c342e99bd965a6679075951de261d59e49b97f0231fe"
-  },
   "assets/characters/haedoong/haedoong_source.png": {
     "category": "fan_art",
     "sha256": "c7530bad315e561e9508daf14296d2f3fad57d277f2c115c177343c0065fd2ab"
+  },
+  "assets/characters/hina/hammer.png": {
+    "category": "gameplay_preview",
+    "sha256": "9c93f72abcfa0cb0e433164a5549cf3a7a3ae2d0e8ffc1f53987d53911e31265",
+    "source_sheet": "assets/sprites/S2/HinaNormal1.gif",
+    "animation": "Hammer Dash",
+    "frame": 0,
+    "rect": [
+      159,
+      160,
+      40,
+      34
+    ]
   },
   "assets/characters/hina/hanbok_key_poses.png": {
     "category": "fan_art",
@@ -42,6 +64,19 @@
   "assets/characters/hina/portrait-poses.png": {
     "category": "fan_art",
     "sha256": "33b475099fb38ee3ab7e6c1050d58906e107e14c90bfb723abf26ad44f2f9bc5"
+  },
+  "assets/characters/huya/glide.png": {
+    "category": "gameplay_preview",
+    "sha256": "b584d3de7992c5068afd7800759d37700bb3fa11e299c63ab141ecee2bfcf6c7",
+    "source_sheet": "assets/sprites/S3K/HuyaNormal.gif",
+    "animation": "Glide",
+    "frame": 1,
+    "rect": [
+      896,
+      256,
+      46,
+      40
+    ]
   },
   "assets/characters/huya/idle/normal_0.png": {
     "category": "fan_pixel_art",
@@ -154,6 +189,19 @@
   "assets/characters/robots/metal_gangzi.png": {
     "category": "fan_art",
     "sha256": "0890fec9048dd30e18a6ebfd58ebb8bf29d66b521994e8b414f34feb3bb2bab3"
+  },
+  "assets/characters/yuni/flight.png": {
+    "category": "gameplay_preview",
+    "sha256": "cc412ed3d60d7a1b68d80758b22bf1bd6307334321615c03f7158ec9cea3a60b",
+    "source_sheet": "assets/sprites/S2/S2YuniWing0.gif",
+    "animation": "Flying",
+    "frame": 0,
+    "rect": [
+      0,
+      0,
+      31,
+      42
+    ]
   },
   "assets/characters/yuni/portrait-poses.png": {
     "category": "fan_art",

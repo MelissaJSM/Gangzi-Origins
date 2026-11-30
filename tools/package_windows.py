@@ -6,12 +6,14 @@ import shutil
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_STORED, ZIP_DEFLATED
 
-from patch_format import digest
+from apply_patch import PATCH_NAME, RELEASE_FOLDER
+from patch_format import RELEASE_VERSION, digest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FILE = "Gangzi-Origins-v385-Windows.zip"
-GUIDE = """강지 오리진스 v385 · 비공식 비영리 팬 모드
+FILE = f"{RELEASE_FOLDER}-Windows.zip"
+REPORT = f"verification-v{RELEASE_VERSION}.json"
+GUIDE = f"""강지 오리진스 {RELEASE_VERSION} · 비공식 비영리 팬 모드
 
 Windows Steam판 Sonic Origins Plus와 Python 3.11 이상을 준비하세요.
 본편은 RSDKv5UExtract v1.4를 먼저 내려받아 압축을 풉니다.
@@ -36,8 +38,8 @@ def put(archive, name, source=None, data=None):
 
 
 def package(patch, output):
-    report = json.loads((ROOT / "verification-v385.json").read_bytes())
-    if digest(patch) != report["patch_sha256"]:
+    report = json.loads((ROOT / REPORT).read_bytes())
+    if report["version"] != RELEASE_VERSION or digest(patch) != report["patch_sha256"]:
         raise ValueError("검증 기록과 패치의 해시가 다릅니다.")
     output.mkdir(parents=True, exist_ok=True)
     target, checksum = output / FILE, output / "SHA256SUMS.txt"
@@ -46,7 +48,7 @@ def package(patch, output):
     with TemporaryDirectory(dir=output) as temp:
         tmp = Path(temp)
         with ZipFile(tmp / FILE, "w") as archive:
-            put(archive, "Gangzi-Origins-v385.gopatch", patch)
+            put(archive, PATCH_NAME, patch)
             for name in ("apply_patch.py", "patch_format.py", "Apply.cmd"):
                 data = (ROOT / "tools" / name).read_bytes()
                 if name.endswith(".cmd"):
@@ -55,7 +57,7 @@ def package(patch, output):
             put(archive, "START-HERE.txt", data=GUIDE.replace("\n", "\r\n").encode("utf-8-sig"))
             for name in ("docs/INSTALL.md", "NOTICE.md", "LICENSE.md", "third_party/README.md",
                          "third_party/HiteModLoader-MIT.txt", "third_party/Microsoft-Detours-MIT.txt",
-                         "verification-v385.json"):
+                         REPORT):
                 put(archive, name, ROOT / name)
         sha = digest(tmp / FILE)
         (tmp / checksum.name).write_text(f"{sha}  {FILE}\n", encoding="ascii")

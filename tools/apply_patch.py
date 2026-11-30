@@ -1,4 +1,4 @@
-"""Materialize Sonic Origins mod folders from purchased files and a v385 patch."""
+"""Materialize Sonic Origins mod folders from purchased files and a Gangzi Origins patch."""
 import argparse
 import hashlib
 import json
@@ -10,12 +10,13 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
 
-from patch_format import digest, restore_patch
+from patch_format import RELEASE_VERSION, digest, restore_patch
 
 
 ARCHIVES = {"S1": "Sonic1u", "CD": "SonicCDu", "S2": "Sonic2u", "S3K": "Sonic3ku"}
 HERE = Path(__file__).resolve().parent
-PATCH_NAME = "Gangzi-Origins-v385.gopatch"
+RELEASE_FOLDER = f"Gangzi-Origins-v{RELEASE_VERSION}"
+PATCH_NAME = f"{RELEASE_FOLDER}.gopatch"
 
 
 def member_path(name):
@@ -47,8 +48,8 @@ def materialize(patch_path, game, extractor, output, selection):
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(patch_path) as pack, TemporaryDirectory(prefix=".gangzi-", dir=output.parent) as temp:
         manifest = json.loads(pack.read("manifest.json"))
-        if manifest["format"] != 1 or manifest["version"] != "v385":
-            raise ValueError("지원하는 패치 버전은 v385입니다.")
+        if manifest["format"] != 1 or manifest["version"] not in {RELEASE_VERSION, "v385"}:
+            raise ValueError(f"지원하는 패치 버전은 {RELEASE_VERSION}과 v385입니다.")
         work = Path(temp)
         result = work / "result"
         result.mkdir()
@@ -105,7 +106,7 @@ def materialize(patch_path, game, extractor, output, selection):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="정품 Steam 데이터로 v385 모드 폴더를 만듭니다.")
+    parser = argparse.ArgumentParser(description=f"정품 Steam 데이터로 {RELEASE_VERSION} 모드 폴더를 만듭니다.")
     parser.add_argument("--patch", type=Path, default=HERE / PATCH_NAME)
     parser.add_argument("--game", type=Path, help="Steam의 SonicOrigins 폴더")
     parser.add_argument("--extractor", type=Path, help="RSDKv5UExtract v1.4의 RSDKv5Extract.exe")
@@ -120,12 +121,12 @@ def main():
         try:
             game = filedialog.askdirectory(title="Steam의 SonicOrigins 폴더 선택")
             exe = game and filedialog.askopenfilename(title="RSDKv5Extract.exe 선택", filetypes=[("RSDKv5Extract", "*.exe")])
-            parent = exe and filedialog.askdirectory(title="Gangzi-Origins-v385 폴더를 새로 만들 위치")
+            parent = exe and filedialog.askdirectory(title=f"{RELEASE_FOLDER} 폴더를 새로 만들 위치")
         finally:
             window.destroy()
         if not parent:
             return
-        args.game, args.extractor, args.output = Path(game), Path(exe), Path(parent) / "Gangzi-Origins-v385"
+        args.game, args.extractor, args.output = Path(game), Path(exe), Path(parent) / RELEASE_FOLDER
     if not args.game or not args.output:
         parser.error("--game과 --output을 함께 지정하세요.")
     materialize(args.patch, args.game, args.extractor, args.output, args.only)

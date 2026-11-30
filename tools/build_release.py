@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 
 from apply_patch import ARCHIVES, check_file, extract
-from patch_format import digest, make_patch
+from patch_format import RELEASE_VERSION, digest, make_patch
 
 
 def json_bytes(value):
@@ -106,7 +106,9 @@ def make_release(game, edits, extractor, output):
                         name = f.relative_to(shared).as_posix()
                         pack.add(group, prefix + "resources/raw/" + name, f, "raw", name, raw / name)
                 # Only runtime and project-written offline costume tools enter this list.
-                project_files = [folder / "mod.ini", *sorted(folder.glob("Everys*.dll")),
+                descriptor = Path(__file__).resolve().parents[1] / "development/mods" / group / "mod.ini"
+                pack.add(group, prefix + "mod.ini", descriptor)
+                project_files = [*sorted(folder.glob("Everys*.dll")),
                                  *sorted((folder / "licenses").glob("*.txt")), *sorted((folder / "tools").glob("prepare_*_hina_costume_text.py"))]
                 if group == "CD":
                     project_files.append(folder / "art/ZoneFans.bmp")
@@ -122,7 +124,7 @@ def make_release(game, edits, extractor, output):
                 pack.add("GameGear", "GameGear/" + rel, gg / rel, "raw", rel, raw / rel)
             for name in ("Apply.cmd", "Restore.cmd", "Install-GameGearCatalog.ps1", "manifest.json"):
                 pack.add("GameGear", "GameGear/" + name, gg / name)
-            manifest = {"format": 1, "version": "v385", "steam_app": "1794960", "archives": archive_sums,
+            manifest = {"format": 1, "version": RELEASE_VERSION, "steam_app": "1794960", "archives": archive_sums,
                         "objects": pack.objects, "files": pack.files}
             archive.writestr("manifest.json", json_bytes(manifest), compress_type=ZIP_DEFLATED)
         finished.rename(output)

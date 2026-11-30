@@ -4,6 +4,9 @@ import hashlib
 from pathlib import Path
 
 
+RELEASE_VERSION = "1.0.0"
+
+
 def digest(path: Path) -> str:
     with path.open("rb") as source:
         return hashlib.file_digest(source, "sha256").hexdigest()
