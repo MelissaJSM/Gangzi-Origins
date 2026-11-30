@@ -1,0 +1,21 @@
+{
+  "steam_build": "12197262",
+  "bundle": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
+  "bytes": 412018675,
+  "sha256": "99862f238be0c49e7abb4e6f51f578769468ad8e01c08dec96ae97594ad875f8",
+  "patch_sha256": "7cfbdb4ff55bf2062648ea26b9af7c4ef9f25c3d248d0371a9476abc7eac2f4d",
+  "offline_install": true,
+  "external_python_on_path": false,
+  "mod_files_checked": {
+    "S1": 151,
+    "CD": 169,
+    "S2": 162,
+    "S3K": 181
+  },
+  "cartridges_checked": 13,
+  "retail_files_restored": 122,
+  "offline_restore_without_payload": true,
+  "missing_payload_stopped_install": true,
+  "steam_launch_uri_checked": true,
+  "legacy_receipt_verify_and_restore": true
+}

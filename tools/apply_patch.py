@@ -34,6 +34,26 @@ def extract(exe, archive, names, target):
                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
+def read_retail_ranges(archive, ranges, names, target):
+    total = archive.stat().st_size
+    with archive.open("rb") as source:
+        for name in sorted(set(names)):
+            offset, length = ranges[name]
+            if not isinstance(offset, int) or not isinstance(length, int) or min(offset, length) < 0 or offset + length > total:
+                raise ValueError(f"원본 파일 범위를 확인하세요. {name}")
+            dest = target / member_path(name)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            source.seek(offset)
+            with dest.open("xb") as dst:
+                remaining = length
+                while remaining:
+                    block = source.read(min(remaining, 1024 * 1024))
+                    if not block:
+                        raise ValueError(f"원본 파일이 중간에 끝났습니다. {name}")
+                    dst.write(block)
+                    remaining -= len(block)
+
+
 def check_file(path, expected):
     if not path.is_file() or digest(path) != expected:
         raise ValueError(f"파일 판본 또는 SHA-256이 일치하지 않습니다. {path}")
@@ -50,7 +70,7 @@ def materialize(patch_path, game, extractor, output, selection, *, progress=None
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(patch_path) as pack, TemporaryDirectory(prefix=".gangzi-", dir=output.parent) as temp:
         manifest = json.loads(pack.read("manifest.json"))
-        if manifest["format"] != 1 or manifest["version"] not in {RELEASE_VERSION, "v385"}:
+        if manifest["format"] not in (1, 2) or manifest["version"] not in {RELEASE_VERSION, "v385"}:
             raise ValueError(f"지원하는 패치 버전은 {RELEASE_VERSION}과 v385입니다.")
         work = Path(temp)
         result = work / "result"
@@ -64,7 +84,7 @@ def materialize(patch_path, game, extractor, output, selection, *, progress=None
             raise ValueError("패치의 파일 식별자가 잘못되었습니다.")
         bases = {"raw": raw}
         needed = {g for g in selected if g in ARCHIVES}
-        if needed and (not extractor or not extractor.is_file()):
+        if needed and manifest["format"] == 1 and (not extractor or not extractor.is_file()):
             raise ValueError("RSDKv5UExtract v1.4의 RSDKv5Extract.exe를 지정하세요.")
         for g in sorted(needed):
             if progress:
@@ -73,7 +93,10 @@ def materialize(patch_path, game, extractor, output, selection, *, progress=None
             check_file(arc, manifest["archives"][g])
             names = [ob["source"] for key in ids for ob in [manifest["objects"][key]] if ob.get("base") == g]
             bases[g] = work / g
-            extract(extractor.resolve(), arc, names, bases[g])
+            if manifest["format"] == 2:
+                read_retail_ranges(arc, manifest["slices"][g], names, bases[g])
+            else:
+                extract(extractor.resolve(), arc, names, bases[g])
         cache = work / "cache"
         cache.mkdir()
         checked = set()

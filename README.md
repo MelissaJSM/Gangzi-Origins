@@ -7,13 +7,13 @@
 
 ## 게임에 적용하기
 
-**[Windows 간편 설치기 다운로드 · v1.0.0](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/Gangzi-Origins-v1.0.0-Setup.exe)**
+**[Steam판 패치 ZIP 다운로드 · v1.0.0](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/GangziOrigins_Steam_v1.0.0_GitHub.zip)**
 
-1. Steam에서 **Sonic Origins Plus**를 설치하고 게임 언어를 **한국어**로 선택한 다음 게임을 닫습니다.
-2. 내려받은 **Gangzi-Origins-v1.0.0-Setup.exe**를 열고 **설치**를 누릅니다. 설치기가 Steam 게임 폴더를 찾아 패치와 필요한 도구를 내려받고 본편 네 작품과 게임기어를 적용합니다.
-3. 완료 메시지가 뜨면 Steam에서 평소처럼 **플레이**를 누릅니다.
+1. Steam에 **Sonic Origins Plus**를 설치하고 게임 언어를 **한국어**로 설정한 뒤 게임을 닫습니다.
+2. 받은 ZIP을 새 폴더에 **모두 압축 해제**합니다. 그 안의 **GangziOrigins.exe**를 열고 자동으로 찾은 게임 폴더를 확인한 다음 **패치 설치**를 누릅니다.
+3. 설치가 끝나면 **모드 실행**을 누릅니다. 다음부터는 Steam의 **플레이**로도 시작할 수 있습니다.
 
-처음 설치할 때는 인터넷 연결이 필요합니다. 되돌리려면 게임을 닫고 같은 설치기에서 **설치 전 상태로 복원**을 누르세요. 작품을 개별로 고르는 수동판과 오프라인 설치 방법도 있습니다. [설치·복원 안내](docs/INSTALL.md) · [전체 릴리스 파일](https://github.com/MelissaJSM/Gangzi-Origins/releases/tag/v1.0.0)
+패치와 실행에 필요한 도구가 ZIP에 함께 들어 있어 설치·복원은 오프라인에서도 됩니다. 게임을 닫고 같은 실행기에서 **원본 복원**을 누르면 설치 직전 상태로 돌아갑니다. [설치·복원 안내](docs/INSTALL.md)
 
 ## 캐릭터 소개
 

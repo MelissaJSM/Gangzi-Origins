@@ -31,7 +31,8 @@ def explain(error):
 
 
 class Setup:
-    def __init__(self, root, initial):
+    def __init__(self, root, initial, *, portable=False):
+        self.portable = portable
         self.root = root
         root.title("강지 오리진스 플러스 · 설치 및 복원")
         root.resizable(True, False)
@@ -62,16 +63,32 @@ class Setup:
         actions = ttk.Frame(box)
         actions.grid(row=6, column=0, columnspan=2, sticky="e")
         ttk.Button(box, text="구성 요소 고지", command=self.notices).grid(
-            row=6, column=0, sticky="w"
+            row=7 if portable else 6,
+            column=0,
+            sticky="w",
+            pady=(8, 0) if portable else 0,
+        )
+        self.apply = ttk.Button(
+            actions,
+            text="패치 설치" if portable else "설치",
+            command=lambda: self.start("install"),
         )
         self.undo = ttk.Button(
-            actions, text="설치 전 상태로 복원", command=lambda: self.start("restore")
+            actions,
+            text="원본 복원" if portable else "설치 전 상태로 복원",
+            command=lambda: self.start("restore"),
         )
-        self.undo.pack(side="left", padx=(0, 8))
-        self.apply = ttk.Button(
-            actions, text="설치", command=lambda: self.start("install")
-        )
-        self.apply.pack(side="left")
+        self.buttons = [self.apply, self.undo]
+        if portable:
+            self.verify = ttk.Button(
+                actions, text="파일 확인", command=lambda: self.start("verify")
+            )
+            self.launch = ttk.Button(
+                actions, text="모드 실행", command=lambda: self.start("launch")
+            )
+            self.buttons = [self.apply, self.launch, self.verify, self.undo]
+        for button in self.buttons:
+            button.pack(side="left", padx=(6, 0))
         self.path.trace_add("write", lambda *_: self.idle_message())
         self.idle_message()
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -82,6 +99,15 @@ class Setup:
         installed = bool(path and (Path(path) / STATE).is_dir())
         self.apply.configure(state="disabled" if installed or not path else "normal")
         self.undo.configure(state="normal" if installed else "disabled")
+        if self.portable:
+            self.verify.configure(state="normal" if path else "disabled")
+            self.launch.configure(state="normal" if installed else "disabled")
+            if text is None and path:
+                text = (
+                    "모드 실행으로 게임을 시작하거나 원본 복원으로 설치 전 상태로 되돌릴 수 있습니다."
+                    if installed
+                    else "게임을 닫고 패치 설치를 누르세요. 같은 폴더의 patches.zip을 사용합니다."
+                )
         self.message.set(
             text
             or (
@@ -128,7 +154,7 @@ class Setup:
         ):
             return
         self.busy = True
-        for w in (self.apply, self.undo, self.browse, self.entry):
+        for w in (*self.buttons, self.browse, self.entry):
             w.configure(state="disabled")
         self.message.set("게임과 설치 기록을 확인하고 있습니다.")
         self.bar.start(45)
@@ -140,6 +166,7 @@ class Setup:
                     path,
                     supplies(),
                     lambda text: self.events.put(("progress", text)),
+                    portable=self.portable,
                 )
                 self.events.put(("done", value))
             except Exception as exc:
@@ -179,14 +206,24 @@ class Setup:
             self.root.destroy()
 
 
-def main():
+def main(*, portable=False):
     parser = argparse.ArgumentParser()
     parser.add_argument("--game", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--install", action="store_true")
     mode.add_argument("--restore", action="store_true")
+    if portable:
+        mode.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    if args.install or args.restore:
+    action = next(
+        (
+            name
+            for name in ("install", "restore", "verify")
+            if getattr(args, name, False)
+        ),
+        None,
+    )
+    if action:
         if not args.game:
             parser.error("--game is required")
         log = Path(os.environ["LOCALAPPDATA"]) / "GangziOrigins" / "last-install.log"
@@ -199,10 +236,11 @@ def main():
             try:
                 notify(
                     perform(
-                        "install" if args.install else "restore",
+                        action,
                         args.game,
                         supplies(),
                         notify,
+                        portable=portable,
                     )
                 )
             except Exception as exc:
@@ -217,7 +255,7 @@ def main():
         initial = args.game or discover()
     except OSError:
         initial = args.game
-    Setup(root, initial)
+    Setup(root, initial, portable=portable)
     root.mainloop()
     return 0
 

@@ -19,18 +19,25 @@ py -3 .\development\art\haedoong.py
 - `tools/patch_format.py`는 표준 BSDIFF40의 단일 제어 레코드를 사용합니다. 일치하는 입력 바이트와 출력 바이트의 차이를 기록하고, 입력보다 긴 출력은 끝에 추가합니다. 새 프로젝트 파일은 별도 항목에 담습니다. 복원 전에 원본 SHA-256, 복원 후에 결과의 크기와 SHA-256을 확인합니다.
 - `development/gamegear`에는 복원된 카트리지를 적용하고 되돌리는 스크립트가 있습니다. 정품 카트리지 컨테이너에 직접 차이를 적용하므로 플레이어가 ROM을 구할 필요가 없습니다.
 
-## Windows 간편 설치기 빌드
+## Steam 배포 ZIP 빌드
 
-Windows x64의 CPython 3.12에서 저장소 루트를 열어 실행합니다. 빌드 도구는 고정한 배포본에서 HiteModLoader를 가져와 아카이브와 DLL의 SHA-256을 각각 확인합니다. 설치기 출력은 `dist/Gangzi-Origins-v1.0.0-Setup.exe`입니다.
+Windows x64의 CPython 3.12에서 저장소 루트를 기준으로 실행합니다. 기존 1.0.0 패치, 지원하는 Steam 설치, 같은 판의 작품별 편집본이 필요합니다. 첫 명령은 제작용 환경에만 적용합니다.
 
 ```powershell
 py -3.12 -m pip install PyInstaller==6.17.0
-py -3.12 tools/build_player_setup.py --output dist
+py -3.12 tools/build_steam_patch.py --old-patch "D:\Build\Gangzi-Origins-v1.0.0.gopatch" --game "D:\SteamLibrary\steamapps\common\SonicOrigins" --edits "D:\GangziEdits\v385" --output "D:\Build\patches.zip"
+py -3.12 tools/build_player_setup.py --steam-patch "D:\Build\patches.zip" --output dist
 ```
 
-`player_game.py`는 Steam 라이브러리와 모드 관리자 프로필을 찾고, `player_install.py`는 패치 준비와 설치 전 백업·복원을 담당합니다. 배포용 EXE는 GUI와 같은 코드로 `--install --game <게임 폴더>`와 `--restore --game <게임 폴더>`를 실행할 수 있습니다. 이때 진행 기록은 `%LOCALAPPDATA%/GangziOrigins/last-install.log`에 남습니다. 설치 검증에는 정품 파일을 복사한 별도 게임 폴더를 사용하세요.
+빌드 도구는 기존 배포본의 해시와 편집본의 출력 해시를 확인합니다. 네 작품의 아카이브 입력은 정품 파일에 저장된 바이트 구간을 기준으로 차이를 다시 계산합니다. `patches.zip`에는 구간의 위치·길이·해시와 차이 데이터가 들어가며, 플레이어 쪽에서는 필요한 구간을 직접 읽습니다. 네 작품 외부의 공용 메뉴와 게임기어는 기존 차이 데이터를 재사용합니다.
 
-배포용 EXE로 별도 Steam 사본에 온라인 설치 후 오프라인 복원을 실행하고 파일별 해시를 대조했습니다. 기존 로더와 모드가 있는 프로필에서는 오프라인 설치, 외부 변경 감지, 중단된 복원의 재개도 확인했습니다. [간편 설치기 검증 기록](../verification-setup-v1.0.0.json)
+출력 ZIP에는 `GangziOrigins.exe`, PyInstaller의 `_internal`, `patches.zip`, 한국어 안내와 고지가 들어갑니다. 빌드 시 HiteModLoader의 지정 아카이브와 DLL도 각각 SHA-256으로 검사합니다. 검증기는 정품 폴더에서 필요한 파일을 시험용 폴더에 복사하고, 배포 ZIP을 풀어 설치·검사·복원을 진행합니다. 복원 결과와 이전 1.0.0의 모드별 해시도 비교합니다. [검증 기록](../verification-steam-v1.0.0.json)
+
+```powershell
+py -3.12 tools/verify_steam_bundle.py --bundle "dist\GangziOrigins_Steam_v1.0.0_GitHub.zip" --retail "D:\SteamLibrary\steamapps\common\SonicOrigins" --original-patch "D:\Build\Gangzi-Origins-v1.0.0.gopatch" --report "D:\Build\steam-verify.json"
+```
+
+기존 단일 EXE 제작 명령은 `tools/build_player_setup.py --output dist`입니다. [이전 설치기 검증 기록](../verification-setup-v1.0.0.json)
 
 ## 로컬 편집본에서 패치 다시 만들기
 

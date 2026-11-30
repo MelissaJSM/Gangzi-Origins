@@ -14,6 +14,7 @@ from zipfile import ZipFile
 from apply_patch import check_file, materialize
 from patch_format import digest
 from player_downloads import bundled_loader, player_inputs
+from player_portable import local_patch, verify_player_files
 from player_game import (
     CART_IDS,
     CARTS,
@@ -22,6 +23,7 @@ from player_game import (
     PACKS,
     STATE,
     checked_root,
+    discover,
     gamegear_sources,
     inside,
     profile,
@@ -262,7 +264,7 @@ def undo(root, progress):
         state.rename(target)
 
 
-def apply(root, supplies, progress):
+def apply(root, supplies, progress, portable=False):
     state = inside(root, root / STATE)
     if state.exists():
         _, receipt = load_receipt(root)
@@ -279,7 +281,11 @@ def apply(root, supplies, progress):
             pass
     with TemporaryDirectory(prefix="gangzi-player-") as workspace:
         work = Path(workspace)
-        patch, reader = player_inputs(supplies, work, progress)
+        if portable:
+            progress("동봉한 patches.zip을 확인하고 있습니다.")
+            patch, reader = local_patch(supplies), None
+        else:
+            patch, reader = player_inputs(supplies, work, progress)
         with ZipFile(patch) as archive:
             manifest = json.loads(archive.read("manifest.json"))
         overrides, installed = gamegear_sources(root, manifest)
@@ -326,12 +332,38 @@ def apply(root, supplies, progress):
     return "설치가 끝났습니다. Steam에서 Sonic Origins를 실행하세요."
 
 
-def perform(action, game, supplies, progress):
+def perform(action, game, supplies, progress, *, portable=False):
     root = checked_root(game)
     with install_lock():
         require_closed()
+        if portable and action in ("verify", "launch"):
+            receipt = load_receipt(root)[1] if (root / STATE).exists() else None
+            if receipt and receipt["phase"] != "installed":
+                raise ValueError(
+                    "이전 작업이 중단되었습니다. 원본 복원을 마친 뒤 다시 설치하세요."
+                )
+            if action == "verify":
+                _, _, db, _, missing_loader = profile(root)
+                if receipt and (missing_loader or db != root / receipt["database"]):
+                    raise ValueError(
+                        "설치 후 모드 로더나 프로필 경로가 바뀌었습니다. Steam 게임 폴더의 기존 설정을 확인하세요."
+                    )
+                verify_player_files(root, supplies, progress, installed=bool(receipt))
+                if receipt:
+                    verify_install(root, receipt)
+                    return "게임 파일과 설치된 패치가 정상입니다."
+                return "게임 파일과 patches.zip이 정상입니다. 패치 설치를 누르세요."
+            if not receipt:
+                raise ValueError("패치 설치를 먼저 마쳐 주세요.")
+            steam_game = discover()
+            if not steam_game or not root.samefile(steam_game):
+                raise ValueError(
+                    "Steam 실행 대상과 선택한 폴더가 다릅니다. Steam에서 관리 → 로컬 파일 보기로 게임 폴더를 확인하세요."
+                )
+            os.startfile("steam://rungameid/1794960")
+            return "Steam에 Sonic Origins 실행을 요청했습니다."
         if action == "install":
-            return apply(root, supplies, progress)
+            return apply(root, supplies, progress, portable=portable)
         if action != "restore":
             raise ValueError(action)
         if not (root / STATE).exists():

@@ -7,16 +7,43 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from apply_patch import check_file
 from player_downloads import LOADER_ARCHIVE_HASH, LOADER_HASH, LOADER_URL, fetch
+from player_portable import PATCH_FILENAME, STEAM_PATCH_HASH
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "Gangzi-Origins-v1.0.0-Setup"
 
 
-def build(output, archive):
+BUNDLE_NAME = "GangziOrigins_Steam_v1.0.0_GitHub"
+
+
+def package_steam(folder, patch, output):
+    destination = output / (BUNDLE_NAME + ".zip")
+    if destination.exists():
+        raise FileExistsError(destination)
+    with TemporaryDirectory(prefix=".zip-", dir=output) as temp:
+        staged = Path(temp) / destination.name
+        with ZipFile(staged, "x", ZIP_DEFLATED, compresslevel=6) as archive:
+            for file in sorted(folder.rglob("*")):
+                if file.is_file():
+                    archive.write(
+                        file, BUNDLE_NAME + "/" + file.relative_to(folder).as_posix()
+                    )
+            archive.write(
+                patch, BUNDLE_NAME + "/" + PATCH_FILENAME, compress_type=ZIP_STORED
+            )
+            archive.write(
+                ROOT / "docs/STEAM_README_KO.txt", BUNDLE_NAME + "/README_KO.txt"
+            )
+            archive.write(ROOT / "NOTICE.md", BUNDLE_NAME + "/NOTICE.md")
+        staged.rename(destination)
+    return destination
+
+
+def build(output, archive, steam_patch=None):
     if (
         sys.platform != "win32"
         or sys.version_info[:2] != (3, 12)
@@ -25,6 +52,9 @@ def build(output, archive):
         raise SystemExit("Windows x64 CPython 3.12 is required for the build.")
     if importlib.metadata.version("pyinstaller") != "6.17.0":
         raise ValueError("Use PyInstaller 6.17.0.")
+    name = "GangziOrigins" if steam_patch else NAME
+    if steam_patch:
+        check_file(steam_patch, STEAM_PATCH_HASH)
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="gangzi-setup-build-") as t:
         work = Path(t)
@@ -83,11 +113,11 @@ StringStruct('ProductVersion','1.0.0')])]),VarFileInfo([VarStruct('Translation',
                 "PyInstaller",
                 "--noconfirm",
                 "--clean",
-                "--onefile",
+                "--onedir" if steam_patch else "--onefile",
                 "--windowed",
                 "--noupx",
                 "--name",
-                NAME,
+                name,
                 "--version-file",
                 str(version),
                 "--distpath",
@@ -101,16 +131,29 @@ StringStruct('ProductVersion','1.0.0')])]),VarFileInfo([VarStruct('Translation',
                 "--add-data",
                 str(notice) + ":runtime",
                 *tls_data,
-                str(ROOT / "tools/player_setup.py"),
+                str(
+                    ROOT
+                    / "tools"
+                    / ("steam_launcher.py" if steam_patch else "player_setup.py")
+                ),
             ],
             check=True,
         )
-        shutil.copyfile(work / "dist" / (NAME + ".exe"), output / (NAME + ".exe"))
+        if steam_patch:
+            return package_steam(work / "dist" / name, steam_patch, output)
+        return shutil.copyfile(
+            work / "dist" / (name + ".exe"), output / (name + ".exe")
+        )
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--loader-archive", type=Path)
+    p.add_argument(
+        "--steam-patch",
+        type=Path,
+        help="Build the offline Steam player ZIP with these version 2 patch data.",
+    )
     args = p.parse_args()
-    build(args.output.resolve(), args.loader_archive)
+    print(build(args.output.resolve(), args.loader_archive, args.steam_patch))
