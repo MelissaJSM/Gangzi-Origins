@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "asset": "Gangzi-Origins-v1.0.0-Setup.exe",
+  "sha256": "e72c1f8dccf6b248b04b1cd6936ce519f4b067898c577cc712dc05f7750544fc",
+  "steam_build": "12197262",
+  "test_environment": "Windows x64. Separate copy of retail inputs, Korean Steam library path, no external Python on PATH.",
+  "first_install": {
+    "download_source": "published v1.0.0 Windows ZIP and upstream RSDKv5Extract v1.4",
+    "mod_files_verified_by_sha256": {"S1": 151, "CD": 169, "S2": 162, "S3K": 181},
+    "patched_game_gear_cartridges_verified_by_sha256": 13,
+    "enabled_mods": 4,
+    "repeated_install_offline": "already installed",
+    "restore_with_normal_game_logs_offline": "passed",
+    "original_file_set_and_sha256_restored": 122,
+    "repeated_restore_offline": "already restored"
+  },
+  "existing_profile": {
+    "offline_install_with_adjacent_archives": "passed",
+    "case": "Known loader, custom database, one active and favorite unrelated mod, save redirection enabled and one already patched cartridge.",
+    "unrelated_mod_and_settings_preserved": true,
+    "unknown_loader_stopped_before_changes": true,
+    "changed_profile_stopped_restore_before_changes": true,
+    "interrupted_restore_recovered_offline": true,
+    "original_file_set_and_sha256_restored": true
+  },
+  "interface": {
+    "packaged_korean_window_and_steam_folder_auto_detection": "verified",
+    "install_and_restore_button_routing": "verified"
+  }
+}

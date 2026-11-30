@@ -19,6 +19,19 @@ py -3 .\development\art\haedoong.py
 - `tools/patch_format.py`는 표준 BSDIFF40의 단일 제어 레코드를 사용합니다. 일치하는 입력 바이트와 출력 바이트의 차이를 기록하고, 입력보다 긴 출력은 끝에 추가합니다. 새 프로젝트 파일은 별도 항목에 담습니다. 복원 전에 원본 SHA-256, 복원 후에 결과의 크기와 SHA-256을 확인합니다.
 - `development/gamegear`에는 복원된 카트리지를 적용하고 되돌리는 스크립트가 있습니다. 정품 카트리지 컨테이너에 직접 차이를 적용하므로 플레이어가 ROM을 구할 필요가 없습니다.
 
+## Windows 간편 설치기 빌드
+
+Windows x64의 CPython 3.12에서 저장소 루트를 열어 실행합니다. 빌드 도구는 고정한 배포본에서 HiteModLoader를 가져와 아카이브와 DLL의 SHA-256을 각각 확인합니다. 설치기 출력은 `dist/Gangzi-Origins-v1.0.0-Setup.exe`입니다.
+
+```powershell
+py -3.12 -m pip install PyInstaller==6.17.0
+py -3.12 tools/build_player_setup.py --output dist
+```
+
+`player_game.py`는 Steam 라이브러리와 모드 관리자 프로필을 찾고, `player_install.py`는 패치 준비와 설치 전 백업·복원을 담당합니다. 배포용 EXE는 GUI와 같은 코드로 `--install --game <게임 폴더>`와 `--restore --game <게임 폴더>`를 실행할 수 있습니다. 이때 진행 기록은 `%LOCALAPPDATA%/GangziOrigins/last-install.log`에 남습니다. 설치 검증에는 정품 파일을 복사한 별도 게임 폴더를 사용하세요.
+
+배포용 EXE로 별도 Steam 사본에 온라인 설치 후 오프라인 복원을 실행하고 파일별 해시를 대조했습니다. 기존 로더와 모드가 있는 프로필에서는 오프라인 설치, 외부 변경 감지, 중단된 복원의 재개도 확인했습니다. [간편 설치기 검증 기록](../verification-setup-v1.0.0.json)
+
 ## 로컬 편집본에서 패치 다시 만들기
 
 원본 자료가 있는 Windows PC에서 저장소 루트를 기준으로 실행합니다. `--edits`는 `Origins/GangZi&Everys_Origins_*_Preview`와 `GameGear/GameGear_KO_Local`을 담은 로컬 편집 폴더입니다. 네 작품의 모드 이름과 버전은 저장소의 [배포용 mod.ini](../development/mods)에서 읽습니다. 출력 파일에는 사용하지 않은 새 이름을 지정하세요.

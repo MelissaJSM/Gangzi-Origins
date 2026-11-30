@@ -5,6 +5,16 @@
 > [!IMPORTANT]
 > **이 프로젝트는 제작 과정에서 생성형 AI의 도움을 받았습니다.** OpenAI Codex를 코드 작성·패치 제작·테스트에 사용했고, 일부 캐릭터 원화와 스프라이트 초안에는 OpenAI 이미지 생성을 사용했습니다. 캐릭터 배역, 의상, 동작과 수정 방향은 제작자가 정했습니다.
 
+## 게임에 적용하기
+
+**[Windows 간편 설치기 다운로드 · v1.0.0](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/Gangzi-Origins-v1.0.0-Setup.exe)**
+
+1. Steam에서 **Sonic Origins Plus**를 설치하고 게임 언어를 **한국어**로 선택한 다음 게임을 닫습니다.
+2. 내려받은 **Gangzi-Origins-v1.0.0-Setup.exe**를 열고 **설치**를 누릅니다. 설치기가 Steam 게임 폴더를 찾아 패치와 필요한 도구를 내려받고 본편 네 작품과 게임기어를 적용합니다.
+3. 완료 메시지가 뜨면 Steam에서 평소처럼 **플레이**를 누릅니다.
+
+처음 설치할 때는 인터넷 연결이 필요합니다. 되돌리려면 게임을 닫고 같은 설치기에서 **설치 전 상태로 복원**을 누르세요. 작품을 개별로 고르는 수동판과 오프라인 설치 방법도 있습니다. [설치·복원 안내](docs/INSTALL.md) · [전체 릴리스 파일](https://github.com/MelissaJSM/Gangzi-Origins/releases/tag/v1.0.0)
+
 ## 캐릭터 소개
 
 | 강지 | 아야츠노 유니 | 사키하네 후야 | 시라유키 히나 |
@@ -15,15 +25,6 @@
 
 각 원화 아래에 게임에서 쓰는 대표 동작 한 프레임을 같은 배율로 실었습니다. 강지·유니·히나는 소닉 2, 후야는 소닉 3 & 너클즈에서 가져왔습니다. [작품별 스프라이트 시트](assets/sprites) · [캐릭터 원화](assets/characters)
 
-## 다운로드와 시작
-
-**1.0.0**은 Windows Steam판용 한국어 패치입니다. 아래 ZIP을 받아 압축을 푸세요. **Code → Download ZIP**에는 편집용 그림과 제작 코드가 들어 있습니다. [Windows 패치 다운로드](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/Gangzi-Origins-v1.0.0-Windows.zip) · [1.0.0 릴리스](https://github.com/MelissaJSM/Gangzi-Origins/releases/tag/v1.0.0)
-
-1. Steam에서 Sonic Origins와 Plus 확장팩을 설치하고 게임 언어를 한국어로 설정합니다. Windows용 Python 3.11 이상과 RSDKv5UExtract v1.4를 준비합니다.
-2. 릴리스 ZIP을 풀고 `Apply.cmd`를 실행합니다. 차례로 Steam의 `SonicOrigins` 폴더, `RSDKv5Extract.exe`, 결과를 받을 위치를 선택합니다.
-3. 생성된 `Gangzi-Origins-v1.0.0/Origins` 안의 작품별 모드 폴더를 Hedge Mod Manager의 Sonic Origins 모드 폴더에 넣고 원하는 작품을 켭니다. 게임기어는 생성된 `GameGear/Apply.cmd`로 적용합니다.
-
-게임기어만 설치하는 명령, 히나 한복의 추가 설정, 이전 판에서 갱신하는 방법과 복원 절차를 설치 안내에 담았습니다. [설치·복원](docs/INSTALL.md) · [Steam 원작](https://store.steampowered.com/app/1794960/Sonic_Origins/) · [Plus 확장팩](https://store.steampowered.com/app/2343200/)
 
 ## 작품별 변경점
 

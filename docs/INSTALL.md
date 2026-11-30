@@ -1,6 +1,22 @@
 # Windows에서 설치하고 복원하기
 
-## 준비물
+## 처음 설치하기
+
+Windows 10·11 64비트용입니다. Steam판 **Sonic Origins와 Plus 확장팩**을 설치하고 Steam 게임 속성에서 언어를 **한국어**로 설정하세요. 확인한 Steam 빌드는 `12197262`입니다.
+
+1. 게임과 실행 중인 모드 관리자를 닫은 뒤 **Gangzi-Origins-v1.0.0-Setup.exe**를 받습니다. [간편 설치기 다운로드](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/Gangzi-Origins-v1.0.0-Setup.exe)
+2. 파일을 열어 **Steam 게임 폴더**를 확인하고 **설치**를 누릅니다. 빈칸이면 Steam 라이브러리에서 게임 우클릭 → **관리 → 로컬 파일 보기**를 열고, 설치기의 **폴더 선택**으로 같은 `SonicOrigins` 폴더를 지정하세요.
+3. 설치기가 공식 배포처에서 약 380 MiB를 받아 확인한 뒤 본편 네 작품을 활성화하고 게임기어를 적용합니다. 완료 메시지가 뜨면 Steam에서 **플레이**를 누릅니다.
+
+**되돌리기.** 게임을 닫고 같은 설치기에서 **설치 전 상태로 복원**을 누릅니다. 게임 폴더 안의 `GangziOrigins-Setup`에는 복원에 필요한 백업과 기록이 있습니다. 인터넷 연결이 끊겨도 복원할 수 있습니다. 도중에 재부팅되면 설치기를 다시 열어 복원한 다음 설치하세요.
+
+**다른 모드를 사용 중일 때.** 호환되는 HiteModLoader 프로필에서는 기존 모드와 함께 등록합니다. 복원하면 설치 직전의 프로필과 카트리지로 돌아갑니다. 이후 프로필이나 모드 파일을 직접 수정했다면 바뀐 파일을 따로 보관하고 설치 당시 상태로 되돌린 후 복원하세요. 다른 로더를 쓰거나 모드 프로필을 게임 폴더 밖에 보관한다면 아래 수동 설치로 필요한 작품만 적용할 수 있습니다.
+
+**오프라인 설치.** 다른 PC에서 수동판 ZIP과 원 제작자의 `RSDKv5Extract.7z`를 받아 설치기 옆에 두면 같은 **설치** 버튼을 사용할 수 있습니다. 설치기는 각 파일의 SHA-256을 확인합니다. Windows 기본 압축 도구를 사용할 수 없는 경우에는 7z를 미리 풀어 `RSDKv5Extract.exe`와 `RSDKv5.dll`을 설치기 옆에 놓으세요. [수동판 ZIP](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/Gangzi-Origins-v1.0.0-Windows.zip) · [원 제작자 읽기 도구](https://github.com/Axanery/RSDKv5UExtract/releases/tag/v1.4)
+
+## 수동 설치 준비물
+
+아래 절차는 작품을 개별로 고르거나 기존 모드 관리자로 직접 적용할 때 사용합니다.
 
 - Windows용 Steam 정품 **Sonic Origins + Plus 확장팩**. 검증한 Steam 빌드 ID는 `12197262`이며 게임 버전은 `2.0.2.2667`입니다. Steam의 게임 속성에서 한국어를 선택합니다. [게임](https://store.steampowered.com/app/1794960/Sonic_Origins/) · [Plus 확장팩](https://store.steampowered.com/app/2343200/)
 - **Python 3.11 이상**. 패치 적용에는 기본 라이브러리만 사용합니다. [Windows용 Python](https://www.python.org/downloads/windows/)
@@ -12,7 +28,7 @@
 Get-FileHash -Algorithm SHA256 -LiteralPath ".\Gangzi-Origins-v1.0.0-Windows.zip"
 ```
 
-## 본편 네 작품
+## 수동 설치 · 본편 네 작품
 
 1. 릴리스 ZIP을 빈 폴더에 풀고 **Apply.cmd**를 실행합니다.
 2. 첫 번째 창에서 Steam의 **SonicOrigins** 폴더를 고릅니다. Steam 라이브러리에서 게임 우클릭 → 관리 → 로컬 파일 보기로 찾을 수 있습니다. 이 폴더에는 `build`와 `image`가 있습니다.
@@ -39,7 +55,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\Gangzi-Origins-v1.0.0-Windows.zip
 py -3 .\apply_patch.py --game "D:\SteamLibrary\steamapps\common\SonicOrigins" --extractor "D:\Tools\RSDKv5Extract\RSDKv5Extract.exe" --output "D:\Mods\Gangzi-v1.0.0-S2" --only S2
 ```
 
-## 게임기어
+## 수동 설치 · 게임기어
 
 전체 패치를 만들면 `GameGear` 폴더도 생깁니다. 게임기어만 원하면 다음 명령으로 만들 수 있습니다. 이 경우 RSDK 추출기는 필요하지 않습니다.
 

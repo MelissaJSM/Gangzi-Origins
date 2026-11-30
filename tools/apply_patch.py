@@ -30,7 +30,8 @@ def extract(exe, archive, names, target):
     target.mkdir()
     listing = target.parent / (target.name + "-files.txt")
     listing.write_text("\n".join(sorted(set(names))) + "\n", encoding="utf-8")
-    subprocess.run([str(exe), str(archive), str(listing), str(target)], check=True)
+    subprocess.run([str(exe), str(archive), str(listing), str(target)], check=True,
+                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
 def check_file(path, expected):
@@ -38,7 +39,8 @@ def check_file(path, expected):
         raise ValueError(f"파일 판본 또는 SHA-256이 일치하지 않습니다. {path}")
 
 
-def materialize(patch_path, game, extractor, output, selection):
+def materialize(patch_path, game, extractor, output, selection, *, progress=None,
+                retail_overrides=None, installed_outputs=None):
     game, output = game.resolve(), output.resolve()
     raw = game / "image/x64/raw"
     if not raw.is_dir():
@@ -65,6 +67,8 @@ def materialize(patch_path, game, extractor, output, selection):
         if needed and (not extractor or not extractor.is_file()):
             raise ValueError("RSDKv5UExtract v1.4의 RSDKv5Extract.exe를 지정하세요.")
         for g in sorted(needed):
+            if progress:
+                progress(f"{g} 정품 데이터를 확인하고 있습니다.")
             arc = raw / "retro" / (ARCHIVES[g] + ".rsdk")
             check_file(arc, manifest["archives"][g])
             names = [ob["source"] for key in ids for ob in [manifest["objects"][key]] if ob.get("base") == g]
@@ -73,14 +77,22 @@ def materialize(patch_path, game, extractor, output, selection):
         cache = work / "cache"
         cache.mkdir()
         checked = set()
-        for name, key in files:
+        for index, (name, key) in enumerate(files, 1):
+            if progress and (index == 1 or index % 10 == 0 or index == len(files)):
+                progress(f"모드 파일을 준비하고 있습니다. {index} / {len(files)}")
             obj = manifest["objects"][key]
             dest = result / member_path(name)
             dest.parent.mkdir(parents=True, exist_ok=True)
             if key not in checked:
                 saved = cache / key
-                if "source" in obj:
+                existing = (installed_outputs or {}).get(key)
+                if existing is not None:
+                    check_file(existing, obj["sha256"])
+                    shutil.copyfile(existing, saved)
+                elif "source" in obj:
                     base = bases[obj["base"]] / member_path(obj["source"])
+                    if obj["base"] == "raw":
+                        base = (retail_overrides or {}).get(obj["source"], base)
                     check_file(base, obj["source_sha256"])
                     if obj["kind"] == "copy":
                         shutil.copyfile(base, saved)
