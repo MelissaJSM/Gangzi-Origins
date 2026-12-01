@@ -12,4 +12,4 @@ ZIP에 필요한 도구와 패치가 모두 들어 있습니다. 패치 설치�
 
 본편 네 작품의 한국어 섬 메뉴·가이드·표지, 메탈강지·메카강지, 히나의 의상과 엔딩을 포함합니다. 게임기어는 11작품과 그 지역판 카트리지 13개를 교체합니다.
 
-이전 배포 파일도 같은 릴리스의 Assets에 있습니다. 처음 설치하는 플레이어는 위의 Steam판 ZIP 하나를 받으세요. [설치·복원 안내](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/docs/INSTALL.md) · [AI 사용과 저작권](https://github.com/MelissaJSM/Gangzi-Origins/blob/v1.0.0/NOTICE.md) · [Steam ZIP 검증 결과](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/verification-steam-v1.0.0.json)
+[설치·복원 안내](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/docs/INSTALL.md) · [AI 사용과 저작권](https://github.com/MelissaJSM/Gangzi-Origins/blob/v1.0.0/NOTICE.md) · [Steam ZIP 검증 결과](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/verification-steam-v1.0.0.json)
