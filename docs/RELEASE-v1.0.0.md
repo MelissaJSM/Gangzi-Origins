@@ -4,6 +4,8 @@
 
 **[Steam판 패치 ZIP 다운로드 · v1.0.0](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/GangziOrigins_Steam_v1.0.0_GitHub.zip)**
 
+[유튜브에서 게임 소개 트레일러 보기](https://youtu.be/SjCGGXErE_Q)
+
 1. Steam에서 **Sonic Origins Plus**의 언어를 **한국어**로 설정하고 게임을 닫습니다.
 2. 받은 ZIP을 새 폴더에 **모두 압축 해제**합니다. **GangziOrigins.exe**를 열고 게임 폴더를 확인한 뒤 **패치 설치**를 누릅니다. `patches.zip`과 `_internal` 폴더는 실행기와 같은 위치에 두세요.
 3. 완료되면 **모드 실행**을 누릅니다. 다음부터는 Steam의 **플레이**로도 시작할 수 있습니다.

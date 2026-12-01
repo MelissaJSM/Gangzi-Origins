@@ -271,6 +271,20 @@
     "category": "fan_pixel_art",
     "sha256": "a5f72fee5765ceb01d03df90a44e178af4894573a0eeddc98fd19687d74c294f"
   },
+  "assets/promo/gangzi-origins.png": {
+    "category": "fan_art",
+    "sha256": "8a546cfbafd9b5b45172b3f44e4ffa89b367458d540e47f697ad95c89ae53e1d",
+    "sprite_sources": [
+      "assets/characters/gangzi/run.png",
+      "assets/characters/yuni/flight.png",
+      "assets/characters/huya/glide.png",
+      "assets/characters/hina/hammer.png"
+    ],
+    "background": {
+      "tool": "OpenAI ImageGen",
+      "prompt": "활자나 인물이 없는 강지 오리진스 도트 표지의 배경 원판. 참고 이미지는 게임 속 그린 힐의 지형과 도트 크기 참고용이다. 새 가로 2:1 캔버스. 1990년대 메가드라이브 횡스크롤 게임 미술가가 320×160 격자에 손으로 찍은 픽셀 아트. 제한 팔레트 24색 이내, 큼직한 픽셀 덩어리, 횡단면이 또렷한 복고 게임 상자 느낌. 왼쪽 42%는 나중에 제목을 올릴 짙고 조용한 남색 공간. 한가운데에서 오른쪽 끝까지는 평평한 푸른 하늘, 짧은 픽셀 구름 두어 개, 옅은 청록빛 먼 섬 한두 개와 수평선의 파도, 화면 맨 오른쪽 먼 배경에만 작은 야자수 한 그루. 넓은 바다의 단순한 색면은 인물 도트를 올릴 여백이다. 오른쪽 절반의 잔디 지면 윗선은 화면 높이의 77%에서 완전히 평평하고 그 아래는 숯빛과 따뜻한 주황의 큼직한 바둑판 흙 단면. 왼쪽의 남색 면과 오른쪽 게임 배경이 지형의 단순한 대각선 실루엣으로 이어지는 하나의 그래픽. 픽셀을 매끈하게 칠하지 말고 실제 콘솔처럼 날카로운 층과 계단으로 나누기. 인물, 얼굴, 링, HUD, 채점, 글자, 로고, 액자, 패널, 장식 테두리 없음. 광택, 광선, 흐림, 그라데이션, 세밀한 노이즈, 연필 그림, 실사, 애니메이션 포스터 느낌 없음."
+    }
+  },
   "assets/sprites/CD/CDGangZi1.gif": {
     "category": "mod_sprite_atlas",
     "sha256": "dc66e6086551f1c247c8fd90293952baa11fec5b37982ea12020a6425a44b438"
