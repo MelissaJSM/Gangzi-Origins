@@ -14,7 +14,7 @@ from zipfile import ZipFile
 from apply_patch import check_file, materialize
 from patch_format import digest
 from player_downloads import bundled_loader, player_inputs
-from player_portable import local_patch, verify_player_files
+from player_portable import HINA_S3K_RESOURCES, local_patch, verify_player_files
 from player_game import (
     CART_IDS,
     CARTS,
@@ -270,6 +270,10 @@ def apply(root, supplies, progress, portable=False):
         _, receipt = load_receipt(root)
         if receipt["phase"] == "installed":
             verify_install(root, receipt)
+            if portable:
+                folder = (root / receipt["database"]).parent / PACKS["S3K"]
+                if any(digest(folder / name) != sha for name, sha in HINA_S3K_RESOURCES.items()):
+                    raise ValueError("기존 판이 설치되어 있습니다. 원본 복원 후 패치 설치를 눌러 주세요.")
             return "이미 설치되어 있습니다. Steam에서 Sonic Origins를 실행하세요."
         undo(root, progress)
     check_file(root / EXEC / "SonicOrigins.exe", EXE_HASH)

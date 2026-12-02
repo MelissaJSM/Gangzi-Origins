@@ -1,9 +1,11 @@
 {
   "steam_build": "12197262",
+  "revision": "v387",
   "bundle": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-  "bytes": 412018675,
-  "sha256": "99862f238be0c49e7abb4e6f51f578769468ad8e01c08dec96ae97594ad875f8",
-  "patch_sha256": "7cfbdb4ff55bf2062648ea26b9af7c4ef9f25c3d248d0371a9476abc7eac2f4d",
+  "bytes": 412019394,
+  "sha256": "faf1fac4a3c80cefdbbbffcf2fa518caa41c89d0906468289f16b35f6cbea5ff",
+  "patch_sha256": "60a60490a46cb677ace072817c5d6c1753935e190670d3010804736cb24b71a1",
+  "exe_sha256": "bce44db4e1ba5656654eedd9bd488b7092416f7e139da1780695c96d9b90a5e3",
   "offline_install": true,
   "external_python_on_path": false,
   "mod_files_checked": {
@@ -13,9 +15,21 @@
     "S3K": 181
   },
   "cartridges_checked": 13,
-  "retail_files_restored": 122,
-  "offline_restore_without_payload": true,
-  "missing_payload_stopped_install": true,
-  "steam_launch_uri_checked": true,
-  "legacy_receipt_verify_and_restore": true
+  "retail_files_restored": 126,
+  "repeated_install_checked": true,
+  "package_check": {
+    "tested_installer_bundle_sha256": "4c9e2ee7e69d123bb893d95332d82ffdc7de95326b6d58242fef69a397056bdd",
+    "zip_crc_verified": true,
+    "member_sha256_verified": 995,
+    "unchanged_file_contents": 994,
+    "changed_file_contents": [
+      "README_KO.txt"
+    ]
+  },
+  "revised_s3k_resources_sha256": {
+    "resources/Sonic3ku/Data/Sprites/Everys_Research/HinaFileMenu.gif": "f0c82d486df1c0ca0e6afccf48ef73fbbd2334e0bd0431fcbb5dd0ef4347fb24",
+    "resources/Sonic3ku/Data/Sprites/3K_Menu/SaveMenu.bin": "6ff0620a1a860d1f1a31fd0bc33cae6da2e6e46156c75e81298db9480128be10",
+    "resources/Sonic3ku/Data/Sprites/Everys_Research/HinaSpheres.gif": "cdfe9ebb64e6da9be9d762b6b9d531f6578dd46cbc0f105ec50f2f9ffb6e3e95",
+    "resources/Sonic3ku/Data/Sprites/3K_Special/Amy.bin": "22d557bfa3f153024016d44158a3800dd4692a27217a5c160677be72ccbb263f"
+  }
 }

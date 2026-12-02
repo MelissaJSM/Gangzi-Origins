@@ -16,7 +16,7 @@ from patch_format import digest
 from player_downloads import PATCH_HASH, READER_ARCHIVE, READER_HASH
 from player_game import CARTS, CART_IDS, EXEC, PACKS, STATE
 from player_install import load_receipt, perform
-from player_portable import STEAM_PATCH_HASH
+from player_portable import HINA_S3K_RESOURCES, STEAM_PATCH_HASH
 
 
 def snapshot(folder):
@@ -76,7 +76,7 @@ def check_installed(game, reference):
 def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
     check_file(original_patch, PATCH_HASH)
     with ZipFile(original_patch) as original:
-        reference = json.loads(original.read("manifest.json"))
+        original_reference = json.loads(original.read("manifest.json"))
     with TemporaryDirectory(prefix="gangzi-steam-qa-") as temp:
         work = Path(temp).resolve()
         with ZipFile(bundle) as distribution:
@@ -85,6 +85,22 @@ def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
         exe = app / "GangziOrigins.exe"
         payload = app / "patches.zip"
         check_file(payload, STEAM_PATCH_HASH)
+        with ZipFile(payload) as revised:
+            reference = json.loads(revised.read("manifest.json"))
+        changed = {
+            "Origins/GangZi&Everys_Origins_S3K_Preview/" + name: sha
+            for name, sha in HINA_S3K_RESOURCES.items()
+        }
+        if original_reference["files"].keys() != reference["files"].keys():
+            raise AssertionError("Unexpected series list")
+        for group, old_files in original_reference["files"].items():
+            revised_files = reference["files"][group]
+            if old_files.keys() != revised_files.keys():
+                raise AssertionError(group)
+            for name, key in old_files.items():
+                expected = changed.get(name, original_reference["objects"][key]["sha256"])
+                if reference["objects"][revised_files[name]]["sha256"] != expected:
+                    raise AssertionError(name)
         if not (
             exe.is_file()
             and (app / "_internal").is_dir()
@@ -137,7 +153,8 @@ def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
             shutil.copyfile(legacy_reader, old / READER_ARCHIVE)
             run(old / legacy_exe.name, "install", game, private)
             run(exe, "verify", game, private)
-            check_installed(game, reference)
+            check_installed(game, original_reference)
+            run(exe, "install", game, private, expect_error="원본 복원 후")
             run(exe, "restore", game, private)
             if snapshot(game) != before or (game / STATE).exists():
                 raise AssertionError("Legacy restoration differs from retail")

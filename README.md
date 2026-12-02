@@ -13,6 +13,8 @@
 
 **[Steam판 패치 ZIP 다운로드 · v1.0.0](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/GangziOrigins_Steam_v1.0.0_GitHub.zip)**
 
+**기존 v1.0.0 사용자**는 ZIP을 다시 받아 새 폴더에 풀어 주세요. 게임을 닫고 새 실행기에서 **원본 복원 → 패치 설치** 순서로 누르면 강지 3의 히나 선택 그림과 블루 스피어 걸음이 갱신됩니다.
+
 1. Steam에 **Sonic Origins Plus**를 설치하고 게임 언어를 **한국어**로 설정한 뒤 게임을 닫습니다.
 2. 받은 ZIP을 새 폴더에 **모두 압축 해제**합니다. 그 안의 **GangziOrigins.exe**를 열고 자동으로 찾은 게임 폴더를 확인한 다음 **패치 설치**를 누릅니다.
 3. 설치가 끝나면 **모드 실행**을 누릅니다. 다음부터는 Steam의 **플레이**로도 시작할 수 있습니다.

@@ -6,16 +6,17 @@
   "language": "ko",
   "recommended_steam_zip": {
     "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-    "size": 412018675,
-    "sha256": "99862f238be0c49e7abb4e6f51f578769468ad8e01c08dec96ae97594ad875f8",
-    "patch_sha256": "7cfbdb4ff55bf2062648ea26b9af7c4ef9f25c3d248d0371a9476abc7eac2f4d"
+    "size": 412019394,
+    "sha256": "faf1fac4a3c80cefdbbbffcf2fa518caa41c89d0906468289f16b35f6cbea5ff",
+    "patch_sha256": "60a60490a46cb677ace072817c5d6c1753935e190670d3010804736cb24b71a1",
+    "revision": "v387"
   },
   "release_asset": {
     "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-    "size": 412018675,
-    "sha256": "99862f238be0c49e7abb4e6f51f578769468ad8e01c08dec96ae97594ad875f8"
+    "size": 412019394,
+    "sha256": "faf1fac4a3c80cefdbbbffcf2fa518caa41c89d0906468289f16b35f6cbea5ff"
   },
-  "patch_sha256": "7cfbdb4ff55bf2062648ea26b9af7c4ef9f25c3d248d0371a9476abc7eac2f4d",
+  "patch_sha256": "60a60490a46cb677ace072817c5d6c1753935e190670d3010804736cb24b71a1",
   "source_art_files": 129,
   "source_sprite_sheets": 70,
   "hanbok_verification": {

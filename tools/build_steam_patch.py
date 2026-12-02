@@ -1,4 +1,4 @@
-"""Build patches.zip for the portable launcher from verified v1.0.0 edits and retail data."""
+"""Build the initial Steam payload or revise it with the four v387 Hina resources."""
 
 import argparse
 import hashlib
@@ -11,8 +11,12 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from apply_patch import ARCHIVES, check_file, member_path
 from build_release import json_bytes
-from patch_format import RELEASE_VERSION, digest, make_patch
+from patch_format import RELEASE_VERSION, digest, make_patch, restore_patch
 from player_downloads import PATCH_HASH
+from player_portable import HINA_S3K_RESOURCES, STEAM_PATCH_HASH
+
+
+BASE_STEAM_PATCH_HASH = "7cfbdb4ff55bf2062648ea26b9af7c4ef9f25c3d248d0371a9476abc7eac2f4d"
 
 
 def archive_index(source):
@@ -106,9 +110,80 @@ def build(old_patch, game, edits, output):
     print(output.name, output.stat().st_size, digest(output), flush=True)
 
 
+def update_hina(base_payload, game, edits, output):
+    """Rebuild from the S3K edit tree or installed mod and the paid game's retail archive."""
+    check_file(base_payload, BASE_STEAM_PATCH_HASH)
+    output = output.resolve()
+    if output.exists():
+        raise FileExistsError(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    prefix = "Origins/GangZi&Everys_Origins_S3K_Preview/"
+    source_folder = edits if (edits / "resources").is_dir() else edits / member_path(prefix)
+    with TemporaryDirectory(dir=output.parent) as temp, ZipFile(base_payload) as old:
+        work = Path(temp)
+        manifest = json.loads(old.read("manifest.json"))
+        retail = game / "image/x64/raw/retro/Sonic3ku.rsdk"
+        check_file(retail, manifest["archives"]["S3K"])
+        staged = work / "patches.zip"
+        files = manifest["files"]["S3K"]
+        objects = manifest["objects"]
+        previous = set()
+        deltas = {}
+        with retail.open("rb") as raw:
+            for name, expected in HINA_S3K_RESOURCES.items():
+                path = prefix + name
+                target = source_folder / member_path(name)
+                check_file(target, expected)
+                old_key = files[path]
+                obj = objects[old_key]
+                basis = obj["source"]
+                offset, size = manifest["slices"]["S3K"][basis]
+                raw.seek(offset)
+                original = work / "source"
+                original.write_bytes(raw.read(size))
+                check_file(original, obj["source_sha256"])
+                delta = make_patch(original, target)
+                recovered = work / "reconstructed"
+                if recovered.exists():
+                    recovered.unlink()
+                restore_patch(original, delta, recovered, target.stat().st_size)
+                check_file(recovered, expected)
+                key = hashlib.sha256(f"S3K\n{basis}\n{expected}".encode()).hexdigest()
+                files[path] = key
+                objects[key] = dict(
+                    obj, sha256=expected, size=target.stat().st_size,
+                    patch_sha256=hashlib.sha256(delta).hexdigest(),
+                )
+                deltas[key] = delta
+                previous.add(old_key)
+        used = {k for paths in manifest["files"].values() for k in paths.values()}
+        redundant = previous - used
+        skip = {"manifest.json", *("delta/" + key + ".bsdiff" for key in redundant)}
+        for key in redundant:
+            del objects[key]
+        with ZipFile(staged, "x") as new:
+            for info in old.infolist():
+                if info.filename in skip:
+                    continue
+                with old.open(info) as src, new.open(entry(info.filename, info.compress_type), "w") as dst:
+                    shutil.copyfileobj(src, dst, 1024 * 1024)
+            for key, delta in deltas.items():
+                new.writestr(entry("delta/" + key + ".bsdiff"), delta)
+            new.writestr(entry("manifest.json", ZIP_DEFLATED), json_bytes(manifest))
+        check_file(staged, STEAM_PATCH_HASH)
+        staged.rename(output)
+    print(output, STEAM_PATCH_HASH, flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("old-patch", "game", "edits", "output"):
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--old-patch", type=Path, help="Build the original v1.0.0 Steam payload from its .gopatch and edits.")
+    source.add_argument("--base-payload", type=Path, help="Update the original v1.0.0 patches.zip using the v387 edits.")
+    for flag in ("game", "edits", "output"):
         parser.add_argument("--" + flag, type=Path, required=True)
     args = parser.parse_args()
-    build(args.old_patch, args.game, args.edits, args.output)
+    if args.base_payload:
+        update_hina(args.base_payload, args.game, args.edits, args.output)
+    else:
+        build(args.old_patch, args.game, args.edits, args.output)

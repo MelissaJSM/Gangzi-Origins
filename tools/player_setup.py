@@ -46,7 +46,7 @@ class Setup:
             box, text="강지 오리진스 플러스", font=("맑은 고딕", 17, "bold")
         ).grid(row=0, column=0, columnspan=2, sticky="w")
         ttk.Label(
-            box, text="Windows Steam판  ·  본편 네 작품과 게임기어  ·  1.0.0"
+            box, text="Windows Steam판  ·  " + ("강지 3 히나 수정판  ·  v387" if portable else "본편 네 작품과 게임기어  ·  1.0.0")
         ).grid(row=1, column=0, columnspan=2, sticky="w", pady=(2, 16))
         ttk.Label(box, text="Steam 게임 폴더").grid(row=2, column=0, sticky="w")
         self.path = tk.StringVar(value=str(initial) if initial else "")
