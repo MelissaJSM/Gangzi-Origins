@@ -2,6 +2,8 @@
 
 **[Steam판 패치 ZIP 다운로드 · v1.0.0 수정판 v389](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/GangziOrigins_Steam_v1.0.0_GitHub.zip)**
 
+[▶ v389 플레이 트레일러 보기 · YouTube](https://youtu.be/3IrXRllCEwc)
+
 강지·유니·후야·히나로 Sonic Origins Plus를 플레이하는 한국어 비공식·비영리 팬 모드입니다. 본편 네 작품과 게임기어 11작품(지역판 포함 카트리지 13개)을 한 번에 패치합니다.
 
 ## 설치와 업데이트
@@ -24,4 +26,4 @@ Python을 따로 설치할 필요가 없습니다. 패치 설치와 파일 확�
 
 코드와 검증에는 OpenAI Codex를, 일부 원화와 도트 초안에는 생성형 AI를 사용했습니다. 게임과 캐릭터의 권리는 각 권리자에게 있습니다.
 
-[설치·복원 안내](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/docs/INSTALL.md) · [게임 소개 영상](https://youtu.be/SjCGGXErE_Q) · [AI 사용과 저작권](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/NOTICE.md) · [Steam ZIP 검증 결과](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/verification-steam-v1.0.0.json)
+[설치·복원 안내](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/docs/INSTALL.md) · [AI 사용과 저작권](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/NOTICE.md) · [Steam ZIP 검증 결과](https://github.com/MelissaJSM/Gangzi-Origins/blob/main/verification-steam-v1.0.0.json)
