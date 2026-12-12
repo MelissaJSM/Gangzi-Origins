@@ -11,9 +11,11 @@
 
 ## 게임에 적용하기
 
-**[Steam판 패치 ZIP 다운로드 · v1.0.0](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/GangziOrigins_Steam_v1.0.0_GitHub.zip)**
+**[Steam판 패치 ZIP 다운로드 · v1.0.0 수정판 v389](https://github.com/MelissaJSM/Gangzi-Origins/releases/download/v1.0.0/GangziOrigins_Steam_v1.0.0_GitHub.zip)**
 
-**기존 v1.0.0 사용자**는 ZIP을 다시 받아 새 폴더에 풀어 주세요. 게임을 닫고 새 실행기에서 **원본 복원 → 패치 설치** 순서로 누르면 강지 CD의 과거·미래 통로에서도 평상복 히나가 나타납니다. 강지 3의 히나 선택 그림과 블루 스피어 걸음 수정도 포함합니다.
+**v389에서 달라진 점** · 강지와 후야의 달리기, 유니의 뿔과 날개·꼬리, 후야의 양쪽 뿔과 활공 자세를 다듬었습니다. 히나는 평상복과 한복 모두 걸음에 맞춰 고개와 어깨가 함께 움직입니다. 강지 1·2에서 변신하면 별도 설정 없이 한복으로 바뀝니다. [전체 변경 내역](docs/RELEASE-v1.0.0.md)
+
+**이전 v1.0.0을 사용 중이라면** 새 ZIP을 별도 폴더에 모두 풀어 주세요. 게임을 닫고 새 실행기에서 기존 게임 폴더를 선택한 뒤 **원본 복원 → 패치 설치** 순서로 진행하세요. **파일 확인**으로 v389가 적용됐는지 확인할 수 있습니다.
 
 1. Steam에 **Sonic Origins Plus**를 설치하고 게임 언어를 **한국어**로 설정한 뒤 게임을 닫습니다.
 2. 받은 ZIP을 새 폴더에 **모두 압축 해제**합니다. 그 안의 **GangziOrigins.exe**를 열고 자동으로 찾은 게임 폴더를 확인한 다음 **패치 설치**를 누릅니다.
@@ -51,8 +53,8 @@
 | [캐릭터 원화와 도트](assets/characters) | 네 주인공의 원화와 대표 동작, 히나의 평상복·한복, 메탈강지와 메카강지의 작업본 |
 | [작품별 스프라이트 시트](assets/sprites) | 게임에 사용한 캐릭터 전용 GIF 시트. 색인 팔레트와 좌표를 보존했습니다. |
 | [그림·애니메이션 제작 코드](development) | 도트 변환, 애니메이션 포맷, 렌더링 코드와 게임기어 설치·복원 소스 |
-| [패치 도구](tools) | 차이 파일 생성·적용·검증과 소닉 1·2 히나 한복 설정 |
-| [패치 검증 결과](verification-v1.0.0.json) | 작품별 파일 수, 입력·출력 SHA-256, 게임기어 설치·복원 결과 |
+| [패치 도구](tools) | 차이 파일 생성·적용·검증과 Windows용 설치 및 복원 도구 |
+| [Steam 패치 검증 결과](verification-steam-v1.0.0.json) | v389 ZIP의 SHA-256, 작품별 설치 파일 수와 이전 판 복원 결과 |
 
 버그 제보에는 릴리스 버전, 작품·모드, 캐릭터, 스테이지와 재현 동작을 적어주세요. [제작 및 검증 범위](docs/DEVELOPMENT.md) · [문제 제보](https://github.com/MelissaJSM/Gangzi-Origins/issues)
 

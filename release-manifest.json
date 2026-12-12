@@ -6,24 +6,19 @@
   "language": "ko",
   "recommended_steam_zip": {
     "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-    "size": 412026673,
-    "sha256": "8468ef86cfabe432f7a411ca8312f561ccd42027395d0b71a98d9112da842e74",
-    "patch_sha256": "2a4599f0062f7f5f3baa95dab755612cc1cb889ca6cccc73e95bed8601387b59",
-    "revision": "v388"
+    "size": 412193231,
+    "sha256": "60801725d44e8f7be445249a0f6e711c333a83c65f08e22f8e0f9e9ad4af8771",
+    "patch_sha256": "5de667b76fd08413e2c818bb6b253fd5d1adf52558c4ff759a6d30c1de3785ce",
+    "revision": "v389"
   },
   "release_asset": {
     "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-    "size": 412026673,
-    "sha256": "8468ef86cfabe432f7a411ca8312f561ccd42027395d0b71a98d9112da842e74"
+    "size": 412193231,
+    "sha256": "60801725d44e8f7be445249a0f6e711c333a83c65f08e22f8e0f9e9ad4af8771"
   },
-  "patch_sha256": "2a4599f0062f7f5f3baa95dab755612cc1cb889ca6cccc73e95bed8601387b59",
+  "patch_sha256": "5de667b76fd08413e2c818bb6b253fd5d1adf52558c4ff759a6d30c1de3785ce",
   "source_art_files": 129,
   "source_sprite_sheets": 70,
-  "hanbok_verification": {
-    "source_revision": "90756b71106c7200e96c2e007b88254fa20f2fae",
-    "S1": 290,
-    "S2": 470
-  },
   "archived_artifacts": {
     "manual_zip": {
       "name": "Gangzi-Origins-v1.0.0-Windows.zip",
@@ -35,6 +30,22 @@
       "size": 13662852,
       "sha256": "e72c1f8dccf6b248b04b1cd6936ce519f4b067898c577cc712dc05f7750544fc"
     },
-    "manual_patch_sha256": "c4d27ee52608ab5c68c897481a8fc55dbb07fe637ed00027f4a30e7a3d510fa6"
+    "manual_patch_sha256": "c4d27ee52608ab5c68c897481a8fc55dbb07fe637ed00027f4a30e7a3d510fa6",
+    "v388_steam_zip": {
+      "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
+      "size": 412026673,
+      "sha256": "8468ef86cfabe432f7a411ca8312f561ccd42027395d0b71a98d9112da842e74"
+    },
+    "legacy_hanbok_verification": {
+      "source_revision": "90756b71106c7200e96c2e007b88254fa20f2fae",
+      "S1": 290,
+      "S2": 470
+    }
+  },
+  "hina_hanbok": {
+    "S1": "automatic",
+    "S2": "automatic",
+    "S3K": "automatic",
+    "CD": "everyday outfit"
   }
 }

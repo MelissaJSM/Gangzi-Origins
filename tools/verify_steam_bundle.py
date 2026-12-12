@@ -14,7 +14,7 @@ from apply_patch import ARCHIVES, PATCH_NAME, check_file, member_path
 from build_player_setup import BUNDLE_NAME
 from patch_format import digest
 from player_downloads import PATCH_HASH, READER_ARCHIVE, READER_HASH
-from player_game import CARTS, CART_IDS, EXEC, PACKS, STATE
+from player_game import CARTS, CART_IDS, EXEC, PACKS, STATE, gamegear_sources
 from player_install import load_receipt, perform
 from player_portable import HINA_S3K_RESOURCES, STEAM_PATCH_HASH
 
@@ -73,13 +73,25 @@ def check_installed(game, reference):
     return counts
 
 
-def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
-    check_file(original_patch, PATCH_HASH)
-    with ZipFile(original_patch) as original:
-        original_reference = json.loads(original.read("manifest.json"))
+V388_BUNDLE_HASH = "8468ef86cfabe432f7a411ca8312f561ccd42027395d0b71a98d9112da842e74"
+
+
+def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=None, previous_bundle=None):
+    if original_patch:
+        check_file(original_patch, PATCH_HASH)
+        with ZipFile(original_patch) as original:
+            original_reference = json.loads(original.read("manifest.json"))
+    if legacy_exe and (not original_patch or not legacy_reader):
+        raise ValueError("Legacy checks also need the legacy reader and original patch")
     with TemporaryDirectory(prefix="gangzi-steam-qa-") as temp:
         work = Path(temp).resolve()
         with ZipFile(bundle) as distribution:
+            names = distribution.namelist()
+            if len(names) != len(set(names)) or any(
+                not key.startswith(BUNDLE_NAME + "/") or ".." in Path(key).parts for key in names
+            ):
+                raise ValueError("Unexpected ZIP layout")
+            # Full extraction also verifies CRCs.
             distribution.extractall(work)
         app = work / BUNDLE_NAME
         exe = app / "GangziOrigins.exe"
@@ -87,20 +99,17 @@ def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
         check_file(payload, STEAM_PATCH_HASH)
         with ZipFile(payload) as revised:
             reference = json.loads(revised.read("manifest.json"))
-        changed = {
-            "Origins/GangZi&Everys_Origins_S3K_Preview/" + name: sha
-            for name, sha in HINA_S3K_RESOURCES.items()
-        }
-        if original_reference["files"].keys() != reference["files"].keys():
-            raise AssertionError("Unexpected series list")
-        for group, old_files in original_reference["files"].items():
-            revised_files = reference["files"][group]
-            if old_files.keys() != revised_files.keys():
-                raise AssertionError(group)
-            for name, key in old_files.items():
-                expected = changed.get(name, original_reference["objects"][key]["sha256"])
-                if reference["objects"][revised_files[name]]["sha256"] != expected:
-                    raise AssertionError(name)
+        expected_counts = {"S1": 151, "CD": 174, "S2": 162, "S3K": 181, "GameGear": 17}
+        if {g: len(f) for g, f in reference["files"].items()} != expected_counts:
+            raise AssertionError("Unexpected v389 files")
+        if reference["format"] != 2 or reference["version"] != "1.0.0":
+            raise AssertionError("Unexpected patch format")
+        for name, sha in HINA_S3K_RESOURCES.items():
+            key = reference["files"]["S3K"]["Origins/GangZi&Everys_Origins_S3K_Preview/" + name]
+            if reference["objects"][key]["sha256"] != sha:
+                raise AssertionError(name)
+        if "v389" not in (app / "README_KO.txt").read_text(encoding="utf-8-sig"):
+            raise AssertionError("Missing v389 guide")
         if not (
             exe.is_file()
             and (app / "_internal").is_dir()
@@ -119,17 +128,45 @@ def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
         sources.update(
             cart.relative_to(retail) for cart in (retail / CARTS).glob("*.bin")
         )
+        overrides, installed = gamegear_sources(retail, reference)
+        if installed:
+            raise ValueError("This test requires the original cartridge files or backed-up inputs")
         for rel in sources:
             dst = game / rel
             dst.parent.mkdir(exist_ok=True, parents=True)
-            shutil.copyfile(retail / rel, dst)
+            src = retail / rel
+            if rel.is_relative_to(raw):
+                src = overrides.get(rel.relative_to(raw).as_posix(), src)
+            shutil.copyfile(src, dst)
         before = snapshot(game)
         private = work / "appdata"
+        if previous_bundle:
+            check_file(previous_bundle, V388_BUNDLE_HASH)
+            old_folder = work / "v388"
+            with ZipFile(previous_bundle) as old:
+                old.extractall(old_folder)
+            last, = old_folder.glob("*/GangziOrigins.exe")
+            with ZipFile(last.parent / "patches.zip") as archive:
+                previous = json.loads(archive.read("manifest.json"))
+            run(last, "install", game, private)
+            check_installed(game, previous)
+            legacy_snapshot = snapshot(game)
+            for task in ("verify", "install"):
+                run(exe, task, game, private, expect_error="원본 복원 후")
+                if snapshot(game) != legacy_snapshot:
+                    raise AssertionError("Previous installation changed")
+            run(exe, "restore", game, private)
+            if snapshot(game) != before or (game / STATE).exists():
+                raise AssertionError("v388 restoration differs from retail")
         run(exe, "verify", game, private)
         run(exe, "install", game, private)
         counts = check_installed(game, reference)
+        if load_receipt(game)[1].get("payload") != STEAM_PATCH_HASH:
+            raise AssertionError("v389 payload missing from receipt")
         run(exe, "verify", game, private)
         run(exe, "install", game, private)
+        if check_installed(game, reference) != counts:
+            raise AssertionError("Repeat install differs")
         # The Steam client owns the real library. Capture the launch request without starting a personal game.
         with (
             patch("player_install.discover", return_value=game),
@@ -152,7 +189,7 @@ def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
             shutil.copyfile(original_patch, old / PATCH_NAME)
             shutil.copyfile(legacy_reader, old / READER_ARCHIVE)
             run(old / legacy_exe.name, "install", game, private)
-            run(exe, "verify", game, private)
+            run(exe, "verify", game, private, expect_error="원본 복원 후")
             check_installed(game, original_reference)
             run(exe, "install", game, private, expect_error="원본 복원 후")
             run(exe, "restore", game, private)
@@ -160,7 +197,21 @@ def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
                 raise AssertionError("Legacy restoration differs from retail")
         return {
             "steam_build": "12197262",
+            "revision": "v389",
             "bundle": bundle.name,
+            "exe_sha256": digest(exe),
+            "package_check": {
+                "tested_installer_bundle_sha256": digest(bundle),
+                "zip_crc_verified": True,
+                "zip_entries": len(names),
+            },
+            "revised_s3k_resources_sha256": HINA_S3K_RESOURCES,
+            "revised_cd_resources_sha256": {
+                name.split("_Preview/", 1)[1]: reference["objects"][key]["sha256"]
+                for name, key in reference["files"]["CD"].items() if name.endswith("/Players/Amy3.gif")
+            },
+            "repeat_install": True,
+            "v388_safe_refusal_and_restore": bool(previous_bundle),
             "bytes": bundle.stat().st_size,
             "sha256": digest(bundle),
             "patch_sha256": STEAM_PATCH_HASH,
@@ -178,8 +229,10 @@ def verify(bundle, retail, original_patch, legacy_exe=None, legacy_reader=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for flag in ("bundle", "retail", "original-patch", "report"):
+    for flag in ("bundle", "retail", "report"):
         p.add_argument("--" + flag, type=Path, required=True)
+    p.add_argument("--previous-bundle", type=Path, help="Also install and restore the published v388 ZIP")
+    p.add_argument("--original-patch", type=Path)
     p.add_argument("--legacy-exe", type=Path)
     p.add_argument("--legacy-reader", type=Path)
     args = p.parse_args()
@@ -191,6 +244,7 @@ if __name__ == "__main__":
         args.original_patch,
         args.legacy_exe,
         args.legacy_reader,
+        args.previous_bundle,
     )
     args.report.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8"

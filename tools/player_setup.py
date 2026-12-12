@@ -46,7 +46,7 @@ class Setup:
             box, text="강지 오리진스 플러스", font=("맑은 고딕", 17, "bold")
         ).grid(row=0, column=0, columnspan=2, sticky="w")
         ttk.Label(
-            box, text="Windows Steam판  ·  " + ("강지 3 히나 수정판  ·  v387" if portable else "본편 네 작품과 게임기어  ·  1.0.0")
+            box, text="Windows Steam판  ·  " + ("본편 네 작품과 게임기어  ·  1.0.0 (v389)" if portable else "본편 네 작품과 게임기어  ·  1.0.0")
         ).grid(row=1, column=0, columnspan=2, sticky="w", pady=(2, 16))
         ttk.Label(box, text="Steam 게임 폴더").grid(row=2, column=0, sticky="w")
         self.path = tk.StringVar(value=str(initial) if initial else "")
@@ -104,7 +104,7 @@ class Setup:
             self.launch.configure(state="normal" if installed else "disabled")
             if text is None and path:
                 text = (
-                    "모드 실행으로 게임을 시작하거나 원본 복원으로 설치 전 상태로 되돌릴 수 있습니다."
+                    "[파일 확인]으로 v389 설치 여부를 확인하세요. 이전 판이면 [원본 복원] 후 [패치 설치]를 누르세요."
                     if installed
                     else "게임을 닫고 패치 설치를 누르세요. 같은 폴더의 patches.zip을 사용합니다."
                 )

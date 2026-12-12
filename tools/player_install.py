@@ -14,7 +14,7 @@ from zipfile import ZipFile
 from apply_patch import check_file, materialize
 from patch_format import digest
 from player_downloads import bundled_loader, player_inputs
-from player_portable import HINA_S3K_RESOURCES, local_patch, verify_player_files
+from player_portable import HINA_S3K_RESOURCES, STEAM_PATCH_HASH, local_patch, verify_player_files
 from player_game import (
     CART_IDS,
     CARTS,
@@ -271,6 +271,8 @@ def apply(root, supplies, progress, portable=False):
         if receipt["phase"] == "installed":
             verify_install(root, receipt)
             if portable:
+                if receipt.get("payload") != STEAM_PATCH_HASH:
+                    raise ValueError("기존 판이 설치되어 있습니다. 원본 복원 후 패치 설치를 눌러 주세요.")
                 folder = (root / receipt["database"]).parent / PACKS["S3K"]
                 if any(digest(folder / name) != sha for name, sha in HINA_S3K_RESOURCES.items()):
                     raise ValueError("기존 판이 설치되어 있습니다. 원본 복원 후 패치 설치를 눌러 주세요.")
@@ -314,6 +316,9 @@ def apply(root, supplies, progress, portable=False):
             require_closed()
             if state.exists():
                 raise FileExistsError(state)
+            if portable:
+                receipt["payload"] = STEAM_PATCH_HASH
+                write_receipt(prepared, receipt)
             prepared.rename(state)
         try:
             for i, row in enumerate(receipt["rows"]):
@@ -352,10 +357,12 @@ def perform(action, game, supplies, progress, *, portable=False):
                     raise ValueError(
                         "설치 후 모드 로더나 프로필 경로가 바뀌었습니다. Steam 게임 폴더의 기존 설정을 확인하세요."
                     )
+                if receipt and receipt.get("payload") != STEAM_PATCH_HASH:
+                    raise ValueError("기존 판이 설치되어 있습니다. 원본 복원 후 패치 설치를 눌러 주세요.")
                 verify_player_files(root, supplies, progress, installed=bool(receipt))
                 if receipt:
                     verify_install(root, receipt)
-                    return "게임 파일과 설치된 패치가 정상입니다."
+                    return "게임 파일과 설치된 v389 패치가 정상입니다."
                 return "게임 파일과 patches.zip이 정상입니다. 패치 설치를 누르세요."
             if not receipt:
                 raise ValueError("패치 설치를 먼저 마쳐 주세요.")
