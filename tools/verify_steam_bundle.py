@@ -73,7 +73,20 @@ def check_installed(game, reference):
     return counts
 
 
-V388_BUNDLE_HASH = "8468ef86cfabe432f7a411ca8312f561ccd42027395d0b71a98d9112da842e74"
+V389_BUNDLE_HASH = "60801725d44e8f7be445249a0f6e711c333a83c65f08e22f8e0f9e9ad4af8771"
+
+
+YUNI_FLIGHT = {
+    "CD/resources/SonicCDu/Data/Animations/Tails.ani": "b59e636d125f1d54476694f3df06b74ca9f54a6461bc06a5079bf65af4409024",
+    "CD/resources/SonicCDu/Data/Sprites/Players/YuniIdle.gif": "ee4885cce2f0cc377f9cf1da3cc88ea263ffe6e1346d74a1a305b433aa05348c",
+    "S1/EverysOriginsS1.dll": "733864503d81081dd348c75fa39ee0d14d9103b1f7c5beb52fe2197a1324ac3c",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/Yuni1.gif": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/YuniWing0.gif": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c",
+    "S2/EverysOriginsS2.dll": "feb28e68857c2675313f86793f3880540b0151b66ba69a357c49b8e82e80f9c7",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2Yuni1.gif": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2YuniWing0.gif": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c",
+    "S3K/resources/Sonic3ku/Data/Sprites/Everys_Research/YuniNormal.gif": "1548de12811e4d916bb40af796e54d95675356eb3091b107dcd63e4a93e158d4"
+}
 
 
 def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=None, previous_bundle=None):
@@ -101,15 +114,21 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
             reference = json.loads(revised.read("manifest.json"))
         expected_counts = {"S1": 151, "CD": 174, "S2": 162, "S3K": 181, "GameGear": 17}
         if {g: len(f) for g, f in reference["files"].items()} != expected_counts:
-            raise AssertionError("Unexpected v389 files")
+            raise AssertionError("Unexpected v390 files")
         if reference["format"] != 2 or reference["version"] != "1.0.0":
             raise AssertionError("Unexpected patch format")
         for name, sha in HINA_S3K_RESOURCES.items():
             key = reference["files"]["S3K"]["Origins/GangZi&Everys_Origins_S3K_Preview/" + name]
             if reference["objects"][key]["sha256"] != sha:
                 raise AssertionError(name)
-        if "v389" not in (app / "README_KO.txt").read_text(encoding="utf-8-sig"):
-            raise AssertionError("Missing v389 guide")
+        for path, expected in YUNI_FLIGHT.items():
+            group, relative = path.split("/", 1)
+            name = f"Origins/GangZi&Everys_Origins_{group}_Preview/{relative}"
+            key = reference["files"][group][name]
+            if reference["objects"][key]["sha256"] != expected:
+                raise AssertionError(path)
+        if "v390" not in (app / "README_KO.txt").read_text(encoding="utf-8-sig"):
+            raise AssertionError("Missing v390 guide")
         if not (
             exe.is_file()
             and (app / "_internal").is_dir()
@@ -141,8 +160,8 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
         before = snapshot(game)
         private = work / "appdata"
         if previous_bundle:
-            check_file(previous_bundle, V388_BUNDLE_HASH)
-            old_folder = work / "v388"
+            check_file(previous_bundle, V389_BUNDLE_HASH)
+            old_folder = work / "v389"
             with ZipFile(previous_bundle) as old:
                 old.extractall(old_folder)
             last, = old_folder.glob("*/GangziOrigins.exe")
@@ -157,12 +176,12 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
                     raise AssertionError("Previous installation changed")
             run(exe, "restore", game, private)
             if snapshot(game) != before or (game / STATE).exists():
-                raise AssertionError("v388 restoration differs from retail")
+                raise AssertionError("v389 restoration differs from retail")
         run(exe, "verify", game, private)
         run(exe, "install", game, private)
         counts = check_installed(game, reference)
         if load_receipt(game)[1].get("payload") != STEAM_PATCH_HASH:
-            raise AssertionError("v389 payload missing from receipt")
+            raise AssertionError("v390 payload missing from receipt")
         run(exe, "verify", game, private)
         run(exe, "install", game, private)
         if check_installed(game, reference) != counts:
@@ -197,7 +216,7 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
                 raise AssertionError("Legacy restoration differs from retail")
         return {
             "steam_build": "12197262",
-            "revision": "v389",
+            "revision": "v390",
             "bundle": bundle.name,
             "exe_sha256": digest(exe),
             "package_check": {
@@ -210,8 +229,9 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
                 name.split("_Preview/", 1)[1]: reference["objects"][key]["sha256"]
                 for name, key in reference["files"]["CD"].items() if name.endswith("/Players/Amy3.gif")
             },
+            "yuni_flight_sha256": YUNI_FLIGHT,
             "repeat_install": True,
-            "v388_safe_refusal_and_restore": bool(previous_bundle),
+            "v389_safe_refusal_and_restore": bool(previous_bundle),
             "bytes": bundle.stat().st_size,
             "sha256": digest(bundle),
             "patch_sha256": STEAM_PATCH_HASH,
@@ -231,7 +251,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for flag in ("bundle", "retail", "report"):
         p.add_argument("--" + flag, type=Path, required=True)
-    p.add_argument("--previous-bundle", type=Path, help="Also install and restore the published v388 ZIP")
+    p.add_argument("--previous-bundle", type=Path, help="Also install and restore the published v389 ZIP")
     p.add_argument("--original-patch", type=Path)
     p.add_argument("--legacy-exe", type=Path)
     p.add_argument("--legacy-reader", type=Path)

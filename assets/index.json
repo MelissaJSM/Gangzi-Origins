@@ -192,7 +192,7 @@
   },
   "assets/characters/yuni/flight.png": {
     "category": "gameplay_preview",
-    "sha256": "cc412ed3d60d7a1b68d80758b22bf1bd6307334321615c03f7158ec9cea3a60b",
+    "sha256": "5b0ba0bf8afeeb8e52668d9057e843cb8a61e11b7ff27da5a868ca4c25476199",
     "source_sheet": "assets/sprites/S2/S2YuniWing0.gif",
     "animation": "Flying",
     "frame": 0,
@@ -309,6 +309,10 @@
     "category": "mod_sprite_atlas",
     "sha256": "2324226f1b7f3e429b6f65a3a1b23e31cf1f7e5d7ec489441f1656fab2abcce5"
   },
+  "assets/sprites/CD/YuniIdle.gif": {
+    "category": "mod_sprite_atlas",
+    "sha256": "ee4885cce2f0cc377f9cf1da3cc88ea263ffe6e1346d74a1a305b433aa05348c"
+  },
   "assets/sprites/S1/GangZi0.gif": {
     "category": "mod_sprite_atlas",
     "sha256": "dac92a6cc4fee5e23914b446895045b909c0bf8ccacbe5f57b2b3ade902845bd"
@@ -379,7 +383,7 @@
   },
   "assets/sprites/S1/Yuni1.gif": {
     "category": "mod_sprite_atlas",
-    "sha256": "3927d91cea7e3f6a37bdbc298ca5e5f44fbc79753b320390a326ef08d7175d22"
+    "sha256": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a"
   },
   "assets/sprites/S1/Yuni2.gif": {
     "category": "mod_sprite_atlas",
@@ -399,7 +403,7 @@
   },
   "assets/sprites/S1/YuniWing0.gif": {
     "category": "mod_sprite_atlas",
-    "sha256": "ecbd3107a53b5237cdfaa00c04fd2e55d16768fc2077978f1c3d2cb7a669f582"
+    "sha256": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c"
   },
   "assets/sprites/S2/HinaHanbok1.gif": {
     "category": "mod_sprite_atlas",
@@ -471,7 +475,7 @@
   },
   "assets/sprites/S2/S2Yuni1.gif": {
     "category": "mod_sprite_atlas",
-    "sha256": "3927d91cea7e3f6a37bdbc298ca5e5f44fbc79753b320390a326ef08d7175d22"
+    "sha256": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a"
   },
   "assets/sprites/S2/S2Yuni2.gif": {
     "category": "mod_sprite_atlas",
@@ -491,7 +495,7 @@
   },
   "assets/sprites/S2/S2YuniWing0.gif": {
     "category": "mod_sprite_atlas",
-    "sha256": "ecbd3107a53b5237cdfaa00c04fd2e55d16768fc2077978f1c3d2cb7a669f582"
+    "sha256": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c"
   },
   "assets/sprites/S3K/GangZiCutscene.gif": {
     "category": "mod_sprite_atlas",
@@ -555,7 +559,7 @@
   },
   "assets/sprites/S3K/YuniNormal.gif": {
     "category": "mod_sprite_atlas",
-    "sha256": "68ca89781571742f3cd4a8a353b1df85d56a871c3694402b9d7910ddb8246764"
+    "sha256": "1548de12811e4d916bb40af796e54d95675356eb3091b107dcd63e4a93e158d4"
   },
   "assets/sprites/S3K/YuniSpecial.gif": {
     "category": "mod_sprite_atlas",

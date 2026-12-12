@@ -2,7 +2,7 @@
 
 ## 편집할 파일 고르기
 
-`assets/sprites`에는 네 작품에서 캐릭터용으로 추가한 **70개 시트**가 있습니다. 게임에 적용하는 색인 GIF입니다. 색은 게임이 적용하는 팔레트에 따라 달라질 수 있으므로 편집할 때 투명 인덱스와 기존 셀의 위치를 유지하세요. 오브젝트·배경과 캐릭터가 섞인 원작 시트는 구매한 설치에서 패치를 적용해 꺼내 볼 수 있습니다. [에셋별 SHA-256](../assets/index.json)
+`assets/sprites`에는 네 작품에서 캐릭터용으로 추가한 **71개 시트**가 있습니다. 게임에 적용하는 색인 GIF입니다. 색은 게임이 적용하는 팔레트에 따라 달라질 수 있으므로 편집할 때 투명 인덱스와 기존 셀의 위치를 유지하세요. 오브젝트·배경과 캐릭터가 섞인 원작 시트는 구매한 설치에서 패치를 적용해 꺼내 볼 수 있습니다. [에셋별 SHA-256](../assets/index.json)
 
 `assets/characters`에는 레터박스용 네 인물 원화, 히나의 두 의상과 해둥이의 작은 도트, 유니의 꼬리와 후야의 대기 프레임을 넣었습니다. 예를 들어 해둥이 원화의 두 자세를 수정한 다음 아래 명령을 실행하면 기본 크기와 8배 미리보기를 다시 만듭니다. [편집 원화](../assets/characters/haedoong)
 
@@ -19,7 +19,16 @@ py -3 .\development\art\haedoong.py
 - `tools/patch_format.py`는 표준 BSDIFF40의 단일 제어 레코드를 사용합니다. 일치하는 입력 바이트와 출력 바이트의 차이를 기록하고, 입력보다 긴 출력은 끝에 추가합니다. 새 프로젝트 파일은 별도 항목에 담습니다. 복원 전에 원본 SHA-256, 복원 후에 결과의 크기와 SHA-256을 확인합니다.
 - `development/gamegear`에는 복원된 카트리지를 적용하고 되돌리는 스크립트가 있습니다. 정품 카트리지 컨테이너에 직접 차이를 적용하므로 플레이어가 ROM을 구할 필요가 없습니다.
 
-## Steam 배포 ZIP 빌드와 검사 · v389
+## 유니 비행 프레임 · v390
+
+비행은 플레이어의 표시 기준점에서 눈과 이마 뿔의 좌표를 비교합니다. 강지 1·2·3의 일반 비행은 네 자세, CD는 두 자세입니다. 눈의 가로 좌표는 +3, 높이는 −13 또는 −14이며, 뿔 끝은 같은 눈보다 한 칸 앞, 아홉 칸 위입니다. 날개 폭에 따라 달라지는 그림의 왼쪽 끝을 기준으로 삼으면 첫 자세에서 얼굴이 바깥으로 튑니다.
+
+- [표시 위치 비교](yuni-flight-v390.gif)에서 왼쪽은 v389, 오른쪽은 v390입니다. 네 자세를 실제보다 천천히 반복합니다.
+- CD는 [YuniIdle.gif](../assets/sprites/CD/YuniIdle.gif)의 아래쪽에 일반 비행과 지친 비행을 두 장씩 추가했습니다. Tails.ani의 두 동작만 이 칸을 가리킵니다.
+- 강지 1·2의 변신 비행은 두 번째 기본 프레임에서 같은 자세가 왼쪽으로 2칸, 아래로 6칸 밀렸습니다. 두 프레임에서 날갯짓 4단계와 밝기 4단계의 최종 표시 기준점을 통일했습니다.
+- [작품별 프레임 좌표](../development/formats/yuni_flight_v390.json)는 시트 안의 위치와 게임 안의 표시 기준점을 함께 기록합니다. [설치 검증](../verification-steam-v1.0.0.json)의 yuni_flight_sha256 항목으로 이번에 바뀐 파일 9개의 내용을 확인할 수 있습니다.
+
+## Steam 배포 ZIP 빌드와 검사 · v390
 
 이 절차는 설치기를 다시 만드는 개발자용입니다. 일반 설치에는 [Steam 배포 ZIP](INSTALL.md) 한 개면 됩니다.
 
@@ -27,11 +36,11 @@ py -3 .\development\art\haedoong.py
 
 ```powershell
 py -3.12 -m pip install PyInstaller==6.17.0
-py -3.12 tools/build_player_setup.py --steam-patch "D:\Build\v389\patches.zip" --output dist
+py -3.12 tools/build_player_setup.py --steam-patch "D:\Build\v390\patches.zip" --output dist
 py -3.12 tools/verify_steam_bundle.py --bundle "dist\GangziOrigins_Steam_v1.0.0_GitHub.zip" --retail "D:\SteamLibrary\steamapps\common\SonicOrigins" --report "D:\Build\steam-verify.json"
 ```
 
-빌드 시 패치와 로더의 SHA-256을 검사합니다. 검증기는 정품에서 필요한 파일을 임시 폴더로 복사하고, 외부 Python을 실행 경로에서 제외한 상태로 오프라인 설치·검사·중복 설치·복원을 확인합니다. 이전 공개 ZIP도 있으면 검증 명령에 `--previous-bundle`과 v388 ZIP의 경로를 추가해 이전 판 덮어쓰기 방지와 복원도 확인할 수 있습니다. [검증 기록](../verification-steam-v1.0.0.json)
+빌드 시 패치와 로더의 SHA-256을 검사합니다. 검증기는 정품에서 필요한 파일을 임시 폴더로 복사하고, 외부 Python을 실행 경로에서 제외한 상태로 오프라인 설치·검사·중복 설치·복원을 확인합니다. 이전 공개 ZIP도 있으면 검증 명령에 `--previous-bundle`과 v389 ZIP의 경로를 추가해 이전 판 덮어쓰기 방지와 복원도 확인할 수 있습니다. [검증 기록](../verification-steam-v1.0.0.json)
 
 현재 패치의 제작에 사용한 원본 편집 폴더 전체는 이 저장소에 포함되지 않습니다. 아래 절차는 초기 1.0.0 및 이전 형식의 제작 기록입니다.
 

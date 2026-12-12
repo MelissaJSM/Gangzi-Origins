@@ -1,10 +1,10 @@
 {
   "steam_build": "12197262",
-  "revision": "v389",
+  "revision": "v390",
   "bundle": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-  "exe_sha256": "62d3fd109098078497dbdeb4a826ea748f726dbb846300877296b076039cdea8",
+  "exe_sha256": "94f00bb4ecd13a669bb6e117084070921317f1e0455d9c1eee936e475835dd6f",
   "package_check": {
-    "tested_installer_bundle_sha256": "60801725d44e8f7be445249a0f6e711c333a83c65f08e22f8e0f9e9ad4af8771",
+    "tested_installer_bundle_sha256": "2e604e9aacc08c0a0b882b3b7d2736d51d1fdae76dfe1098ad7102e27211a44c",
     "zip_crc_verified": true,
     "zip_entries": 995
   },
@@ -17,11 +17,22 @@
   "revised_cd_resources_sha256": {
     "resources/SonicCDu/Data/Sprites/Players/Amy3.gif": "168730f1987074cb7cf6a6fbe0767f2afca21f5b37256e2e55c0cda3ae7ad2ea"
   },
+  "yuni_flight_sha256": {
+    "CD/resources/SonicCDu/Data/Animations/Tails.ani": "b59e636d125f1d54476694f3df06b74ca9f54a6461bc06a5079bf65af4409024",
+    "CD/resources/SonicCDu/Data/Sprites/Players/YuniIdle.gif": "ee4885cce2f0cc377f9cf1da3cc88ea263ffe6e1346d74a1a305b433aa05348c",
+    "S1/EverysOriginsS1.dll": "733864503d81081dd348c75fa39ee0d14d9103b1f7c5beb52fe2197a1324ac3c",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/Yuni1.gif": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/YuniWing0.gif": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c",
+    "S2/EverysOriginsS2.dll": "feb28e68857c2675313f86793f3880540b0151b66ba69a357c49b8e82e80f9c7",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2Yuni1.gif": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2YuniWing0.gif": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c",
+    "S3K/resources/Sonic3ku/Data/Sprites/Everys_Research/YuniNormal.gif": "1548de12811e4d916bb40af796e54d95675356eb3091b107dcd63e4a93e158d4"
+  },
   "repeat_install": true,
-  "v388_safe_refusal_and_restore": true,
-  "bytes": 412193231,
-  "sha256": "60801725d44e8f7be445249a0f6e711c333a83c65f08e22f8e0f9e9ad4af8771",
-  "patch_sha256": "5de667b76fd08413e2c818bb6b253fd5d1adf52558c4ff759a6d30c1de3785ce",
+  "v389_safe_refusal_and_restore": true,
+  "bytes": 412195275,
+  "sha256": "2e604e9aacc08c0a0b882b3b7d2736d51d1fdae76dfe1098ad7102e27211a44c",
+  "patch_sha256": "b6db367623bd0c16dec2045b891e026138466f8e25e1a7187ca77708dcdad810",
   "offline_install": true,
   "external_python_on_path": false,
   "mod_files_checked": {
