@@ -36,7 +36,15 @@ py -3 .\development\art\haedoong.py
 
 불꽃이 들어간 칸을 그릴 때만 팔레트 세 색을 바꾼 뒤 원래 값으로 복원합니다. 가운데 흰 점과 글자색은 그대로입니다. 네 캐릭터와 일곱 항목의 조합을 렌더링 검사로 확인했습니다. 실제 Steam 한국어판에서는 머시룸 힐 1막의 히나와 블루 스피어의 히나 단독 및 강지·유니 동행 정산을 확인했습니다.
 
-## Steam 배포 ZIP 빌드와 검사 · v391
+## 일반 유니의 눈과 표정 · v392
+
+[변경 전후 비교](yuni-face-v392.png) · [작품별 시트와 좌표](../development/formats/yuni_face_v392.json)
+
+네 작품의 스프라이트 시트 10개에서 일반 유니의 얼굴 112장을 고쳤습니다. 같은 칸을 여러 동작이 참조하면 한 번만 셌습니다. 강지 1과 2는 각각 26장, CD는 22장, 3 & 에버리스는 컨티뉴와 스노보드 자세를 포함해 38장입니다. 대기·걷기·달리기는 v388의 눈과 앞머리 음영을 복원했고, 비행과 동료를 들어 올리는 자세는 v390에서 잡은 머리 위치에 맞췄습니다.
+
+투명 영역과 팔레트, 애니메이션 기준점은 유지했습니다. 한국어 Steam판 강지 CD 팜트리 패닉 1막에서 대기·걷기·비행이 보이는 50장의 캐릭터 도트를 대조했습니다. 다른 세 작품은 파일을 검사했습니다. 시트별 SHA-256은 [설치 검증 결과](../verification-steam-v1.0.0.json)의 yuni_face_sha256 항목에 있습니다.
+
+## Steam 배포 ZIP 빌드와 검사 · v392
 
 이 절차는 설치기를 다시 만드는 개발자용입니다. 일반 설치에는 [Steam 배포 ZIP](INSTALL.md) 한 개면 됩니다.
 
@@ -44,11 +52,11 @@ py -3 .\development\art\haedoong.py
 
 ```powershell
 py -3.12 -m pip install PyInstaller==6.17.0
-py -3.12 tools/build_player_setup.py --steam-patch "D:\Build\v391\patches.zip" --output dist
+py -3.12 tools/build_player_setup.py --steam-patch "D:\Build\v392\patches.zip" --output dist
 py -3.12 tools/verify_steam_bundle.py --bundle "dist\GangziOrigins_Steam_v1.0.0_GitHub.zip" --retail "D:\SteamLibrary\steamapps\common\SonicOrigins" --report "D:\Build\steam-verify.json"
 ```
 
-빌드 시 패치와 로더의 SHA-256을 검사합니다. 검증기는 정품에서 필요한 파일을 임시 폴더로 복사하고, 외부 Python을 실행 경로에서 제외한 상태로 오프라인 설치·검사·중복 설치·복원을 확인합니다. 이전 공개 ZIP도 있으면 검증 명령에 `--previous-bundle`과 v390 ZIP의 경로를 추가해 이전 판 덮어쓰기 방지와 복원도 확인할 수 있습니다. [검증 기록](../verification-steam-v1.0.0.json)
+빌드 시 패치와 로더의 SHA-256을 검사합니다. 검증기는 정품에서 필요한 파일을 임시 폴더로 복사하고, 외부 Python을 실행 경로에서 제외한 상태로 오프라인 설치·검사·중복 설치·복원을 확인합니다. 이전 공개 ZIP도 있으면 검증 명령에 `--previous-bundle`과 v391 ZIP의 경로를 추가해 이전 판 덮어쓰기 방지와 복원도 확인할 수 있습니다. [검증 기록](../verification-steam-v1.0.0.json)
 
 현재 패치의 제작에 사용한 원본 편집 폴더 전체는 이 저장소에 포함되지 않습니다. 아래 절차는 초기 1.0.0 및 이전 형식의 제작 기록입니다.
 

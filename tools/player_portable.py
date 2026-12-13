@@ -7,7 +7,7 @@ from apply_patch import ARCHIVES, check_file, member_path
 from player_game import EXEC, EXE_HASH, gamegear_sources
 
 PATCH_FILENAME = "patches.zip"
-STEAM_PATCH_HASH = "bb173c29e56e177e3e057008881e852ec2baca3fc40ac44071e9b950aef883fa"
+STEAM_PATCH_HASH = "28039a7b4152958135a81f9b3e01bf28d2ecdfb108bbb39cd507212fda36f034"
 HINA_S3K_RESOURCES = {
     "resources/Sonic3ku/Data/Sprites/Everys_Research/HinaFileMenu.gif": "62d629dadf53d2a285c12dc6ede1492219e8145ed71af73793123580b8e5054b",
     "resources/Sonic3ku/Data/Sprites/3K_Menu/SaveMenu.bin": "fb6eae8f64ffb3f393bc6834ab693c28f7ef63d0db13397e2d7ec06194104d19",

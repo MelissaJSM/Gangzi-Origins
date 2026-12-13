@@ -1,10 +1,10 @@
 {
   "steam_build": "12197262",
-  "revision": "v391",
+  "revision": "v392",
   "bundle": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-  "exe_sha256": "08bdac4608b713e03216204ab0be8ee1bc34a27d31fbaed9f61cdda2c2fe75e8",
+  "exe_sha256": "cc72c78b6600d7fbfaf98bd1b6efa2bbc4cce14c3ab3f0fdbacc508f7b796d2a",
   "package_check": {
-    "tested_installer_bundle_sha256": "dc2e64bf4854af83ad5b25589a7076ac2559cd3524fa2559192b581e42bbb8d5",
+    "tested_installer_bundle_sha256": "6d6ca17234614d0846ba39b43a526286d3dc840e69b01765313b0c0a75eec60d",
     "zip_crc_verified": true,
     "zip_entries": 995
   },
@@ -18,22 +18,34 @@
     "resources/SonicCDu/Data/Sprites/Players/Amy3.gif": "168730f1987074cb7cf6a6fbe0767f2afca21f5b37256e2e55c0cda3ae7ad2ea"
   },
   "result_renderer_sha256": "15889004d7195c4feb0765e6daffb6edd3dc830ee04ddfd6c889881dd2e1e500",
+  "yuni_face_sha256": {
+    "CD/resources/SonicCDu/Data/Sprites/Players/YuniIdle.gif": "e02d25843fbf9d91e395006d916dd1f0d1fceb7bb909b711f36d1d78926b752b",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/Yuni0.gif": "f169536c7b9c3eb0adc52294f7efc0a64df5c5a5986a45c7c412b8608277d440",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/Yuni1.gif": "1abfa2087fa107d266a15445ae9f6d56cc250e404c886f27e0bc749e055424f7",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/Yuni2.gif": "c728f7fedfafaf05559f07384a220a517ed4298d150ccb27b1e28f3263a7e004",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/YuniWing0.gif": "60aa34fefd1e893e59abb835679f1265dd0c5d4bc367d15224f3631206acdbd3",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2Yuni0.gif": "f169536c7b9c3eb0adc52294f7efc0a64df5c5a5986a45c7c412b8608277d440",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2Yuni1.gif": "1abfa2087fa107d266a15445ae9f6d56cc250e404c886f27e0bc749e055424f7",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2Yuni2.gif": "c728f7fedfafaf05559f07384a220a517ed4298d150ccb27b1e28f3263a7e004",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2YuniWing0.gif": "60aa34fefd1e893e59abb835679f1265dd0c5d4bc367d15224f3631206acdbd3",
+    "S3K/resources/Sonic3ku/Data/Sprites/Everys_Research/YuniNormal.gif": "5cd3199c10c94ceb2e96bf8685d9b78814e610e038e573253ea7968cc6fe9cd3"
+  },
   "yuni_flight_sha256": {
     "CD/resources/SonicCDu/Data/Animations/Tails.ani": "b59e636d125f1d54476694f3df06b74ca9f54a6461bc06a5079bf65af4409024",
-    "CD/resources/SonicCDu/Data/Sprites/Players/YuniIdle.gif": "ee4885cce2f0cc377f9cf1da3cc88ea263ffe6e1346d74a1a305b433aa05348c",
+    "CD/resources/SonicCDu/Data/Sprites/Players/YuniIdle.gif": "e02d25843fbf9d91e395006d916dd1f0d1fceb7bb909b711f36d1d78926b752b",
     "S1/EverysOriginsS1.dll": "733864503d81081dd348c75fa39ee0d14d9103b1f7c5beb52fe2197a1324ac3c",
-    "S1/resources/Sonic1u/Data/Sprites/Everys/Yuni1.gif": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a",
-    "S1/resources/Sonic1u/Data/Sprites/Everys/YuniWing0.gif": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/Yuni1.gif": "1abfa2087fa107d266a15445ae9f6d56cc250e404c886f27e0bc749e055424f7",
+    "S1/resources/Sonic1u/Data/Sprites/Everys/YuniWing0.gif": "60aa34fefd1e893e59abb835679f1265dd0c5d4bc367d15224f3631206acdbd3",
     "S2/EverysOriginsS2.dll": "feb28e68857c2675313f86793f3880540b0151b66ba69a357c49b8e82e80f9c7",
-    "S2/resources/Sonic2u/Data/Sprites/Everys/S2Yuni1.gif": "5dccff6d252468169be0bafc1e4673cb1e086a84f8f7550315aefc5f6f4e388a",
-    "S2/resources/Sonic2u/Data/Sprites/Everys/S2YuniWing0.gif": "3f3d9444c47bb2c3eb69a1b76f900fe8c36b9be05f35ae22358db3c4f664597c",
-    "S3K/resources/Sonic3ku/Data/Sprites/Everys_Research/YuniNormal.gif": "1548de12811e4d916bb40af796e54d95675356eb3091b107dcd63e4a93e158d4"
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2Yuni1.gif": "1abfa2087fa107d266a15445ae9f6d56cc250e404c886f27e0bc749e055424f7",
+    "S2/resources/Sonic2u/Data/Sprites/Everys/S2YuniWing0.gif": "60aa34fefd1e893e59abb835679f1265dd0c5d4bc367d15224f3631206acdbd3",
+    "S3K/resources/Sonic3ku/Data/Sprites/Everys_Research/YuniNormal.gif": "5cd3199c10c94ceb2e96bf8685d9b78814e610e038e573253ea7968cc6fe9cd3"
   },
   "repeat_install": true,
-  "v390_safe_refusal_and_restore": true,
-  "bytes": 412196193,
-  "sha256": "dc2e64bf4854af83ad5b25589a7076ac2559cd3524fa2559192b581e42bbb8d5",
-  "patch_sha256": "bb173c29e56e177e3e057008881e852ec2baca3fc40ac44071e9b950aef883fa",
+  "v391_safe_refusal_and_restore": true,
+  "bytes": 412196075,
+  "sha256": "6d6ca17234614d0846ba39b43a526286d3dc840e69b01765313b0c0a75eec60d",
+  "patch_sha256": "28039a7b4152958135a81f9b3e01bf28d2ecdfb108bbb39cd507212fda36f034",
   "offline_install": true,
   "external_python_on_path": false,
   "mod_files_checked": {
