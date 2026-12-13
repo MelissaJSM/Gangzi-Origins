@@ -26,9 +26,17 @@ py -3 .\development\art\haedoong.py
 - [표시 위치 비교](yuni-flight-v390.gif)에서 왼쪽은 v389, 오른쪽은 v390입니다. 네 자세를 실제보다 천천히 반복합니다.
 - CD는 [YuniIdle.gif](../assets/sprites/CD/YuniIdle.gif)의 아래쪽에 일반 비행과 지친 비행을 두 장씩 추가했습니다. Tails.ani의 두 동작만 이 칸을 가리킵니다.
 - 강지 1·2의 변신 비행은 두 번째 기본 프레임에서 같은 자세가 왼쪽으로 2칸, 아래로 6칸 밀렸습니다. 두 프레임에서 날갯짓 4단계와 밝기 4단계의 최종 표시 기준점을 통일했습니다.
-- [작품별 프레임 좌표](../development/formats/yuni_flight_v390.json)는 시트 안의 위치와 게임 안의 표시 기준점을 함께 기록합니다. [설치 검증](../verification-steam-v1.0.0.json)의 yuni_flight_sha256 항목으로 이번에 바뀐 파일 9개의 내용을 확인할 수 있습니다.
+- [작품별 프레임 좌표](../development/formats/yuni_flight_v390.json)는 시트 안의 위치와 게임 안의 표시 기준점을 함께 기록합니다. [설치 검증](../verification-steam-v1.0.0.json)의 yuni_flight_sha256 항목으로 v390에서 바뀐 파일 9개의 내용을 확인할 수 있습니다.
 
-## Steam 배포 ZIP 빌드와 검사 · v390
+## 강지 3 & 에버리스의 정산 불꽃 · v391
+
+[네 캐릭터의 불꽃 비교](result-flames-v391.png) · [색상과 주인공 판별](../development/render/s3k/result_flames_v391.h) · [그리기 처리](../development/render/s3k/draw_result_flames_v391.inl)
+
+일반 정산은 BONUS와 TOTAL을, 블루 스피어는 SCORE, RING BONUS, PERFECT, CONTINUE, COIN BONUS를 처리합니다. 일반 정산은 1P를 따릅니다. 블루 스피어는 처음 그린 주자를 기억하고, 에메랄드 결과에 이름이 나오면 해당 캐릭터를 우선합니다. 유니가 동행하거나 캐릭터 이름이 없는 정산에서도 주인공의 색을 유지합니다.
+
+불꽃이 들어간 칸을 그릴 때만 팔레트 세 색을 바꾼 뒤 원래 값으로 복원합니다. 가운데 흰 점과 글자색은 그대로입니다. 네 캐릭터와 일곱 항목의 조합을 렌더링 검사로 확인했습니다. 실제 Steam 한국어판에서는 머시룸 힐 1막의 히나와 블루 스피어의 히나 단독 및 강지·유니 동행 정산을 확인했습니다.
+
+## Steam 배포 ZIP 빌드와 검사 · v391
 
 이 절차는 설치기를 다시 만드는 개발자용입니다. 일반 설치에는 [Steam 배포 ZIP](INSTALL.md) 한 개면 됩니다.
 
@@ -36,11 +44,11 @@ py -3 .\development\art\haedoong.py
 
 ```powershell
 py -3.12 -m pip install PyInstaller==6.17.0
-py -3.12 tools/build_player_setup.py --steam-patch "D:\Build\v390\patches.zip" --output dist
+py -3.12 tools/build_player_setup.py --steam-patch "D:\Build\v391\patches.zip" --output dist
 py -3.12 tools/verify_steam_bundle.py --bundle "dist\GangziOrigins_Steam_v1.0.0_GitHub.zip" --retail "D:\SteamLibrary\steamapps\common\SonicOrigins" --report "D:\Build\steam-verify.json"
 ```
 
-빌드 시 패치와 로더의 SHA-256을 검사합니다. 검증기는 정품에서 필요한 파일을 임시 폴더로 복사하고, 외부 Python을 실행 경로에서 제외한 상태로 오프라인 설치·검사·중복 설치·복원을 확인합니다. 이전 공개 ZIP도 있으면 검증 명령에 `--previous-bundle`과 v389 ZIP의 경로를 추가해 이전 판 덮어쓰기 방지와 복원도 확인할 수 있습니다. [검증 기록](../verification-steam-v1.0.0.json)
+빌드 시 패치와 로더의 SHA-256을 검사합니다. 검증기는 정품에서 필요한 파일을 임시 폴더로 복사하고, 외부 Python을 실행 경로에서 제외한 상태로 오프라인 설치·검사·중복 설치·복원을 확인합니다. 이전 공개 ZIP도 있으면 검증 명령에 `--previous-bundle`과 v390 ZIP의 경로를 추가해 이전 판 덮어쓰기 방지와 복원도 확인할 수 있습니다. [검증 기록](../verification-steam-v1.0.0.json)
 
 현재 패치의 제작에 사용한 원본 편집 폴더 전체는 이 저장소에 포함되지 않습니다. 아래 절차는 초기 1.0.0 및 이전 형식의 제작 기록입니다.
 

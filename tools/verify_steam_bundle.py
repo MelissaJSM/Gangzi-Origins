@@ -73,8 +73,10 @@ def check_installed(game, reference):
     return counts
 
 
-V389_BUNDLE_HASH = "60801725d44e8f7be445249a0f6e711c333a83c65f08e22f8e0f9e9ad4af8771"
+V390_BUNDLE_HASH = "2e604e9aacc08c0a0b882b3b7d2736d51d1fdae76dfe1098ad7102e27211a44c"
 
+
+RESULT_RENDERER = "15889004d7195c4feb0765e6daffb6edd3dc830ee04ddfd6c889881dd2e1e500"
 
 YUNI_FLIGHT = {
     "CD/resources/SonicCDu/Data/Animations/Tails.ani": "b59e636d125f1d54476694f3df06b74ca9f54a6461bc06a5079bf65af4409024",
@@ -114,21 +116,24 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
             reference = json.loads(revised.read("manifest.json"))
         expected_counts = {"S1": 151, "CD": 174, "S2": 162, "S3K": 181, "GameGear": 17}
         if {g: len(f) for g, f in reference["files"].items()} != expected_counts:
-            raise AssertionError("Unexpected v390 files")
+            raise AssertionError("Unexpected v391 files")
         if reference["format"] != 2 or reference["version"] != "1.0.0":
             raise AssertionError("Unexpected patch format")
         for name, sha in HINA_S3K_RESOURCES.items():
             key = reference["files"]["S3K"]["Origins/GangZi&Everys_Origins_S3K_Preview/" + name]
             if reference["objects"][key]["sha256"] != sha:
                 raise AssertionError(name)
+        renderer = reference["files"]["S3K"]["Origins/GangZi&Everys_Origins_S3K_Preview/EverysOrigins.dll"]
+        if reference["objects"][renderer]["sha256"] != RESULT_RENDERER:
+            raise AssertionError("Incorrect S3K result renderer")
         for path, expected in YUNI_FLIGHT.items():
             group, relative = path.split("/", 1)
             name = f"Origins/GangZi&Everys_Origins_{group}_Preview/{relative}"
             key = reference["files"][group][name]
             if reference["objects"][key]["sha256"] != expected:
                 raise AssertionError(path)
-        if "v390" not in (app / "README_KO.txt").read_text(encoding="utf-8-sig"):
-            raise AssertionError("Missing v390 guide")
+        if "v391" not in (app / "README_KO.txt").read_text(encoding="utf-8-sig"):
+            raise AssertionError("Missing v391 guide")
         if not (
             exe.is_file()
             and (app / "_internal").is_dir()
@@ -160,8 +165,8 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
         before = snapshot(game)
         private = work / "appdata"
         if previous_bundle:
-            check_file(previous_bundle, V389_BUNDLE_HASH)
-            old_folder = work / "v389"
+            check_file(previous_bundle, V390_BUNDLE_HASH)
+            old_folder = work / "v390"
             with ZipFile(previous_bundle) as old:
                 old.extractall(old_folder)
             last, = old_folder.glob("*/GangziOrigins.exe")
@@ -176,12 +181,12 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
                     raise AssertionError("Previous installation changed")
             run(exe, "restore", game, private)
             if snapshot(game) != before or (game / STATE).exists():
-                raise AssertionError("v389 restoration differs from retail")
+                raise AssertionError("v390 restoration differs from retail")
         run(exe, "verify", game, private)
         run(exe, "install", game, private)
         counts = check_installed(game, reference)
         if load_receipt(game)[1].get("payload") != STEAM_PATCH_HASH:
-            raise AssertionError("v390 payload missing from receipt")
+            raise AssertionError("v391 payload missing from receipt")
         run(exe, "verify", game, private)
         run(exe, "install", game, private)
         if check_installed(game, reference) != counts:
@@ -216,7 +221,7 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
                 raise AssertionError("Legacy restoration differs from retail")
         return {
             "steam_build": "12197262",
-            "revision": "v390",
+            "revision": "v391",
             "bundle": bundle.name,
             "exe_sha256": digest(exe),
             "package_check": {
@@ -229,9 +234,10 @@ def verify(bundle, retail, original_patch=None, legacy_exe=None, legacy_reader=N
                 name.split("_Preview/", 1)[1]: reference["objects"][key]["sha256"]
                 for name, key in reference["files"]["CD"].items() if name.endswith("/Players/Amy3.gif")
             },
+            "result_renderer_sha256": RESULT_RENDERER,
             "yuni_flight_sha256": YUNI_FLIGHT,
             "repeat_install": True,
-            "v389_safe_refusal_and_restore": bool(previous_bundle),
+            "v390_safe_refusal_and_restore": bool(previous_bundle),
             "bytes": bundle.stat().st_size,
             "sha256": digest(bundle),
             "patch_sha256": STEAM_PATCH_HASH,
@@ -251,7 +257,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for flag in ("bundle", "retail", "report"):
         p.add_argument("--" + flag, type=Path, required=True)
-    p.add_argument("--previous-bundle", type=Path, help="Also install and restore the published v389 ZIP")
+    p.add_argument("--previous-bundle", type=Path, help="Also install and restore the published v390 ZIP")
     p.add_argument("--original-patch", type=Path)
     p.add_argument("--legacy-exe", type=Path)
     p.add_argument("--legacy-reader", type=Path)

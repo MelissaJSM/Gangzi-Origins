@@ -362,7 +362,7 @@ def perform(action, game, supplies, progress, *, portable=False):
                 verify_player_files(root, supplies, progress, installed=bool(receipt))
                 if receipt:
                     verify_install(root, receipt)
-                    return "게임 파일과 설치된 v390 패치가 정상입니다."
+                    return "게임 파일과 설치된 v391 패치가 정상입니다."
                 return "게임 파일과 patches.zip이 정상입니다. 패치 설치를 누르세요."
             if not receipt:
                 raise ValueError("패치 설치를 먼저 마쳐 주세요.")

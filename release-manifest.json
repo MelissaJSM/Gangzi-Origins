@@ -6,17 +6,17 @@
   "language": "ko",
   "recommended_steam_zip": {
     "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-    "size": 412195275,
-    "sha256": "2e604e9aacc08c0a0b882b3b7d2736d51d1fdae76dfe1098ad7102e27211a44c",
-    "patch_sha256": "b6db367623bd0c16dec2045b891e026138466f8e25e1a7187ca77708dcdad810",
-    "revision": "v390"
+    "size": 412196193,
+    "sha256": "dc2e64bf4854af83ad5b25589a7076ac2559cd3524fa2559192b581e42bbb8d5",
+    "patch_sha256": "bb173c29e56e177e3e057008881e852ec2baca3fc40ac44071e9b950aef883fa",
+    "revision": "v391"
   },
   "release_asset": {
     "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
-    "size": 412195275,
-    "sha256": "2e604e9aacc08c0a0b882b3b7d2736d51d1fdae76dfe1098ad7102e27211a44c"
+    "size": 412196193,
+    "sha256": "dc2e64bf4854af83ad5b25589a7076ac2559cd3524fa2559192b581e42bbb8d5"
   },
-  "patch_sha256": "b6db367623bd0c16dec2045b891e026138466f8e25e1a7187ca77708dcdad810",
+  "patch_sha256": "bb173c29e56e177e3e057008881e852ec2baca3fc40ac44071e9b950aef883fa",
   "source_art_files": 131,
   "source_sprite_sheets": 71,
   "archived_artifacts": {
@@ -45,6 +45,11 @@
       "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
       "size": 412193231,
       "sha256": "60801725d44e8f7be445249a0f6e711c333a83c65f08e22f8e0f9e9ad4af8771"
+    },
+    "v390_steam_zip": {
+      "name": "GangziOrigins_Steam_v1.0.0_GitHub.zip",
+      "size": 412195275,
+      "sha256": "2e604e9aacc08c0a0b882b3b7d2736d51d1fdae76dfe1098ad7102e27211a44c"
     }
   },
   "hina_hanbok": {

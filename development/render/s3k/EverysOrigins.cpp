@@ -62,7 +62,7 @@ static bool memberLayoutLogged;
 static FILE* logFile;
 static uint64_t customDraws = 0;
 static bool seenAnimation[22][256]{};
-static uint16_t customSheetIds[22];
+static uint16_t customSheetIds[23];
 static DWORD renderThread = 0;
 static uint8_t* gameBase;
 using TrailDrawFn = void(__fastcall*)(uint8_t*);
@@ -139,13 +139,15 @@ static bool isS3K() {
     const char* name = packName ? packName() : nullptr;
     return name && _stricmp(name, "Sonic3ku") == 0;
 }
+#include "draw_result_flames_v391.inl"
 static uint16_t __fastcall loadSheet(const char* path, uint8_t scope) {
     const uint16_t id = originalLoad(path, scope);
+    resultFlames.loaded(id, isS3K() ? path : nullptr);
     if (id < 256) {
         tailSheets[id] = isS3K() && path && _stricmp(path, "3K_Players/Tails-Tail.gif") == 0;
         animalSheets[id] = isS3K() && path && _stricmp(path, "3K_Global/Animals.gif") == 0;
         customSheets[id] = 0;
-        const char* names[] = {"GangZiProbe.gif", "YuniNormal.gif", "HuyaNormal.gif", "HuyaNPC.gif", "GangZiSuper.gif", "YuniSpecial.gif", "HuyaSpecial.gif", "EverysFans.gif", "GangZiUI.gif", "YuniUI.gif", "HuyaUI.gif", "GangZiCutscene.gif", "YuniCutscene.gif", "HuyaCutscene.gif", "EverysTitle.gif", "EverysEndLogo.gif", "GangZiSphere.gif", "YuniSphere.gif", "HuyaSphere.gif", "EverysBlueMenu.gif", "EverysSlotFaces.gif"};
+        const char* names[] = {"GangZiProbe.gif", "YuniNormal.gif", "HuyaNormal.gif", "HuyaNPC.gif", "GangZiSuper.gif", "YuniSpecial.gif", "HuyaSpecial.gif", "EverysFans.gif", "GangZiUI.gif", "YuniUI.gif", "HuyaUI.gif", "GangZiCutscene.gif", "YuniCutscene.gif", "HuyaCutscene.gif", "EverysTitle.gif", "EverysEndLogo.gif", "GangZiSphere.gif", "YuniSphere.gif", "HuyaSphere.gif", "EverysBlueMenu.gif", "EverysSlotFaces.gif", "HinaPlayer.gif"};
         if (isS3K() && path) {
             for (int kind = 0; kind < int(sizeof(names)/sizeof(names[0])); ++kind) {
                 std::string target = std::string("Everys_Research/") + names[kind];
@@ -159,6 +161,8 @@ static uint16_t __fastcall loadSheet(const char* path, uint8_t scope) {
     }
     return id;
 }
+
+#include "hina_player_render.inl"
 
 static void __fastcall drawSprite(Animator* animator, Vector2* position, uint32_t relative) {
     if (!animator || !animator->frames || animator->frameID < 0 ||
@@ -188,6 +192,7 @@ static void __fastcall drawSprite(Animator* animator, Vector2* position, uint32_
     }
     // Verified native stride; public RSDK header alone does not include hitboxes.
     const uint8_t* frame = static_cast<const uint8_t*>(animator->frames) + animator->frameID * 0x52;
+    if (drawResultFlames(animator,position,relative,frame,owner==gameBase+0x377e360)) return;
     uint8_t kind = customSheets[frame[16]];
     const int selectedAnimation=animator->animationID+(adjacentFrame?1:0);
     const int selectedFrame=animator->frameID-(adjacentFrame?animator->frameCount:0);
@@ -336,6 +341,10 @@ static void __fastcall drawSprite(Animator* animator, Vector2* position, uint32_
         return;
     }
     renderThread = GetCurrentThreadId();
+    if (kind==22) {
+        drawHina(animator, position, relative, frame, static_cast<uint8_t*>(owner), trailDelay != 0, selectedFrame);
+        return;
+    }
     if (kind==21) {
         // Native Slot::Draw (10bb50) adjusts source Y/height before each
         // DrawSprite call. Preserve those scanlines and original symbol colors.
